@@ -1,0 +1,21 @@
+-- Migration auf Saison 2027 (Hamlet – Prinzessin von Dänemark)
+-- In World4You phpMyAdmin ausführen, um die MySQL-Datenbank (Admin-Panel) auf 2027 umzustellen.
+
+DELETE FROM `termine`;
+DELETE FROM `programs`;
+
+INSERT INTO `programs` (`id`, `title`, `subtitle`, `url`) VALUES
+('hamlet-2027', 'Hamlet – Prinzessin von Dänemark', 'Frei nach W. Shakespeare · Bearbeitung: David Jentgens (2027)', 'hamlet.html');
+
+INSERT INTO `termine` (`id`, `day_name`, `date_str`, `time_str`, `title`, `ticket_url`, `sold_out`) VALUES
+('h27-1',  'Samstag',    '10.07.', '19:30 Uhr', 'Hamlet – Prinzessin von Dänemark', 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-c9bf8c69e2', 0),
+('h27-2',  'Sonntag',    '11.07.', '19:30 Uhr', 'Hamlet – Prinzessin von Dänemark', 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-fd68758619', 0),
+('h27-3',  'Mittwoch',   '14.07.', '19:30 Uhr', 'Hamlet – Prinzessin von Dänemark', 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-caf28d397e', 0),
+('h27-4',  'Donnerstag', '15.07.', '19:30 Uhr', 'Hamlet – Prinzessin von Dänemark', 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-6c9ef547eb', 0),
+('h27-5',  'Freitag',    '16.07.', '19:30 Uhr', 'Hamlet – Prinzessin von Dänemark', 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-92d9c3335f', 0),
+('h27-6',  'Samstag',    '17.07.', '19:30 Uhr', 'Hamlet – Prinzessin von Dänemark', 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-6a8b7a0be1', 0),
+('h27-7',  'Sonntag',    '18.07.', '19:30 Uhr', 'Hamlet – Prinzessin von Dänemark', 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-34d762748e', 0),
+('h27-8',  'Mittwoch',   '21.07.', '19:30 Uhr', 'Hamlet – Prinzessin von Dänemark', 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-8554e11272', 0),
+('h27-9',  'Donnerstag', '22.07.', '19:30 Uhr', 'Hamlet – Prinzessin von Dänemark', 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-7f58884c5e', 0),
+('h27-10', 'Freitag',    '23.07.', '19:30 Uhr', 'Hamlet – Prinzessin von Dänemark', 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-2652da699e', 0),
+('h27-11', 'Samstag',    '24.07.', '19:30 Uhr', 'Hamlet – Prinzessin von Dänemark', 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-27d677cd1a', 0);

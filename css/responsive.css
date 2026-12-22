@@ -609,6 +609,29 @@
         border-radius: 0;
         margin: auto 0;
     }
+
+    .program-cards.program-cards--single {
+        padding: 0 1rem;
+    }
+
+    .program-card.program-card--featured {
+        max-width: 100%;
+        height: auto;
+        padding: 1.25rem;
+    }
+
+    .program-card.program-card--featured .program-card-image {
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .program-card.program-card--featured p {
+        height: auto;
+    }
+
+    .hamlet-details-box {
+        padding: 1.25rem;
+    }
     
     /* Partner Section - Horizontal Swipe on Mobile */
     .partner-slider {
