@@ -69,9 +69,12 @@
 
     function normalizeProgramUrl(url) {
         const raw = String(url || '').trim();
-        if (!raw || /^https?:\/\//i.test(raw) || raw.startsWith('#') || raw.startsWith('mailto:')) {
+        if (!raw) return '#';
+        if (/^(?:javascript|data|vbscript):/i.test(raw)) return '#';
+        if (/^https?:\/\//i.test(raw) || raw.startsWith('#') || raw.startsWith('mailto:')) {
             return raw;
         }
+        if (/^[a-z][a-z0-9+.-]*:/i.test(raw)) return '#';
         return raw.replace(/^index\.html$/i, '/').replace(/\.html$/i, '');
     }
 
