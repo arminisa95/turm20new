@@ -1,5 +1,5 @@
-# Video files (too large for GitHub)
-*.mp4
-*.mov
-*.avi
-*.mkv
+# Local / production secrets (never commit!)
+api/config.php
+zugangsdaten_datenbank.txt
+.env
+.DS_Store

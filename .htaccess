@@ -11,6 +11,10 @@ Options -Indexes
     # Keep /admin, /api, and /matomo URLs untouched
     RewriteRule ^(admin|api|matomo)(/|$) - [L]
 
+    # Redirect legacy/duplicate pages cleanly
+    RewriteRule ^rotkaeppchen(\.html)?/?$ /rotkapp [R=301,L,NC]
+    RewriteRule ^extras(\.html)?/?$ /turm20#archiv-2026 [R=301,L,NC,NE]
+
     # Redirect /index.html -> /
     RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
     RewriteRule ^index\.html$ / [R=301,L]
@@ -27,7 +31,7 @@ Options -Indexes
 </IfModule>
 
 # Block direct public access to sensitive notes/credentials
-<FilesMatch "^(zugangsdaten_datenbank\.txt|WORLD4YOU-README\.md|\.env)$">
+<FilesMatch "^(zugangsdaten_datenbank\.txt|WORLD4YOU-README\.md|config\.php|config\.example\.php|\.env)$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>

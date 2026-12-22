@@ -9,12 +9,20 @@ header('Cache-Control: no-cache, must-revalidate');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET');
 
-// Database config - UPDATE THESE
+// Load DB credentials from gitignored api/config.php (see api/config.example.php)
+$secretConfigPath = __DIR__ . '/config.php';
+if (!file_exists($secretConfigPath)) {
+    http_response_code(500);
+    echo json_encode(['error' => 'Server configuration missing (api/config.php)']);
+    exit;
+}
+$secrets = require $secretConfigPath;
+
 $dbConfig = [
-    'host' => 'mysqlsvr75.world4you.com',
-    'name' => '6923870db5',
-    'user' => 'sql4460592',
-    'pass' => 'xr+3bg03'
+    'host' => $secrets['db_host'] ?? '',
+    'name' => $secrets['db_name'] ?? '',
+    'user' => $secrets['db_user'] ?? '',
+    'pass' => $secrets['db_pass'] ?? ''
 ];
 
 try {

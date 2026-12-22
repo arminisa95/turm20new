@@ -7,26 +7,34 @@
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: POST, GET, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization');
+header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Admin-Token');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
     exit;
 }
 
-// Configuration - UPDATE THESE
+// Load credentials from gitignored api/config.php (see api/config.example.php)
+$secretConfigPath = __DIR__ . '/config.php';
+if (!file_exists($secretConfigPath)) {
+    http_response_code(500);
+    echo json_encode(['success' => false, 'error' => 'Server configuration missing (api/config.php)']);
+    exit;
+}
+$secrets = require $secretConfigPath;
+
 $config = [
-    'upload_secret' => 'Limbic3000',  // Admin Panel Login Passwort
+    'upload_secret' => $secrets['upload_secret'] ?? '',
     'upload_dir' => 'uploads/videos/',  // Relative to webroot
     'image_upload_dir' => 'uploads/images/',  // Relative to webroot
     'max_upload_size' => 500 * 1024 * 1024,  // 500MB
     'max_image_size' => 15 * 1024 * 1024,  // 15MB
     'allowed_extensions' => ['mp4', 'webm', 'ogg', 'mov'],
     'allowed_image_extensions' => ['jpg', 'jpeg', 'png', 'webp', 'gif'],
-    'db_host' => 'mysqlsvr75.world4you.com',
-    'db_name' => '6923870db5',
-    'db_user' => 'sql4460592',
-    'db_pass' => 'xr+3bg03'
+    'db_host' => $secrets['db_host'] ?? '',
+    'db_name' => $secrets['db_name'] ?? '',
+    'db_user' => $secrets['db_user'] ?? '',
+    'db_pass' => $secrets['db_pass'] ?? ''
 ];
 
 // Create upload directory if not exists
@@ -405,32 +413,38 @@ function getDB($config) {
 }
 
 /**
- * Get Bearer token from Authorization header
+ * Get admin token from X-Admin-Token header, Authorization Bearer header, or POST body
  */
 function getBearerToken() {
-    // Fallback 1: getallheaders()
-    $headers = getallheaders();
+    $headers = function_exists('getallheaders') ? getallheaders() : [];
+
+    // 1. Dedicated X-Admin-Token header (survives Apache CGI stripping)
+    if (!empty($_SERVER['HTTP_X_ADMIN_TOKEN'])) {
+        return $_SERVER['HTTP_X_ADMIN_TOKEN'];
+    }
+    foreach ($headers as $k => $v) {
+        if (strtolower($k) === 'x-admin-token' && !empty($v)) {
+            return $v;
+        }
+    }
+
+    // 2. Standard Authorization: Bearer header
     $auth = $headers['Authorization'] ?? $headers['authorization'] ?? '';
-    
-    // Fallback 2: $_SERVER HTTP_AUTHORIZATION (oft bei CGI/FastCGI)
     if (empty($auth) && isset($_SERVER['HTTP_AUTHORIZATION'])) {
         $auth = $_SERVER['HTTP_AUTHORIZATION'];
     }
-    
-    // Fallback 3: $_SERVER REDIRECT_HTTP_AUTHORIZATION (oft bei Apache Umleitungen)
     if (empty($auth) && isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])) {
         $auth = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
     }
-
     if (!empty($auth) && preg_match('/Bearer\s+(.*)$/i', $auth, $matches)) {
         return $matches[1];
     }
-    
-    // Fallback 4: Query Parameter (100% sicher gegen Apache Header-Stripping)
-    if (isset($_GET['token']) && !empty($_GET['token'])) {
-        return $_GET['token'];
+
+    // 3. POST form field (for multipart uploads)
+    if (isset($_POST['token']) && !empty($_POST['token'])) {
+        return $_POST['token'];
     }
-    
+
     return '';
 }
 

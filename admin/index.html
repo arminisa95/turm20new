@@ -486,7 +486,10 @@ async function login() {
     err.textContent = '';
 
     try {
-        const authRes = await fetch(`${API_BASE}/api.php?action=check_auth&token=${encodeURIComponent(token)}`);
+        const authRes = await fetch(`${API_BASE}/api.php?action=check_auth`, {
+            method: 'POST',
+            headers: { 'X-Admin-Token': token }
+        });
         if (!authRes.ok) {
             err.textContent = 'Passwort nicht korrekt.';
             return;
@@ -542,9 +545,9 @@ async function saveAll() {
     btn.textContent = 'Speichert…';
     btn.disabled = true;
     try {
-        const res = await fetch(`${API_BASE}/api.php?action=save_content&token=${encodeURIComponent(token)}`, {
+        const res = await fetch(`${API_BASE}/api.php?action=save_content`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', 'X-Admin-Token': token },
             body: JSON.stringify(data)
         });
         if (!res.ok) {
@@ -868,8 +871,10 @@ async function handleImageUpload(input) {
     const formData = new FormData();
     formData.append('file', file);
     try {
-        const res = await fetch(`${API_BASE}/api.php?action=upload_image&token=${encodeURIComponent(token)}`, {
+        formData.append('token', token);
+        const res = await fetch(`${API_BASE}/api.php?action=upload_image`, {
             method: 'POST',
+            headers: { 'X-Admin-Token': token },
             body: formData
         });
         const result = await res.json();
@@ -1023,8 +1028,10 @@ async function handleFileUpload(input, type) {
     const formData = new FormData();
     formData.append('file', file);
     try {
-        const res = await fetch(`${API_BASE}/api.php?action=upload&token=${encodeURIComponent(token)}`, {
+        formData.append('token', token);
+        const res = await fetch(`${API_BASE}/api.php?action=upload`, {
             method: 'POST',
+            headers: { 'X-Admin-Token': token },
             body: formData
         });
         const result = await res.json();
@@ -1053,7 +1060,10 @@ function showToast(msg, type = 'success') {
     if (saved) {
         token = saved;
         document.getElementById('token-input').value = token;
-        fetch(`${API_BASE}/api.php?action=check_auth&token=${encodeURIComponent(token)}`)
+        fetch(`${API_BASE}/api.php?action=check_auth`, {
+            method: 'POST',
+            headers: { 'X-Admin-Token': token }
+        })
             .then(r => { if (!r.ok) throw new Error('auth'); return loadFromPHP(); })
             .then(() => {
                 document.getElementById('login-screen').classList.add('hidden');
