@@ -35,16 +35,16 @@
                     Boolean(t.title && /romeo|rotkäppchen|rotkaeppchen|secret sounds|facetas flamencas/i.test(t.title));
 
                 const hasLegacy2026 = data.termine.some(isLegacy2026);
-                let currentTermine = data.termine.filter(t => !isLegacy2026(t));
+                if (!hasLegacy2026) {
+                    let currentTermine = data.termine;
 
-                const showFilter = (slider.dataset.showFilter || '').trim().toLowerCase();
-                if (showFilter) {
-                    currentTermine = currentTermine.filter(t =>
-                        t.title && t.title.toLowerCase().includes(showFilter)
-                    );
-                }
+                    const showFilter = (slider.dataset.showFilter || '').trim().toLowerCase();
+                    if (showFilter) {
+                        currentTermine = currentTermine.filter(t =>
+                            t.title && t.title.toLowerCase().includes(showFilter)
+                        );
+                    }
 
-                if (currentTermine.length > 0 || !hasLegacy2026) {
                     renderTermine(currentTermine);
                 }
             }
@@ -80,12 +80,19 @@
                                 ${t.time ? `<p class="event-time">${t.time}</p>` : ''}
                                 <p>Ausverkauft</p>
                            </span>`
-                        : `<a href="${t.ticketUrl}" target="_blank" rel="noopener noreferrer">
-                                <h4>${t.day}</h4>
-                                <h3>${t.date}</h3>
-                                ${t.time ? `<p class="event-time">${t.time}</p>` : ''}
-                                <p>Ticket sichern</p>
-                           </a>`
+                        : (t.ticketUrl
+                            ? `<a href="${t.ticketUrl}" target="_blank" rel="noopener noreferrer">
+                                    <h4>${t.day}</h4>
+                                    <h3>${t.date}</h3>
+                                    ${t.time ? `<p class="event-time">${t.time}</p>` : ''}
+                                    <p>Ticket sichern</p>
+                               </a>`
+                            : `<span class="sold-out-label">
+                                    <h4>${t.day}</h4>
+                                    <h3>${t.date}</h3>
+                                    ${t.time ? `<p class="event-time">${t.time}</p>` : ''}
+                                    <p>In Kürze verfügbar</p>
+                               </span>`)
                     }
                 </div>
             </div>`;

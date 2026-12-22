@@ -4,18 +4,14 @@
 -- und verhindert Duplikate bei bereits manuell angelegten Hamlet-Terminen.
 
 DELETE FROM `termine`
-WHERE `id` IN (
-    't0', 't00',
-    't1', 't2', 't3', 't4', 't5', 't6', 't7', 't8', 't9', 't10', 't11',
-    't12', 't13', 't14', 't15', 't16', 't17', 't18', 't19'
-)
-AND (
+WHERE (
     `title` LIKE '%Romeo%'
     OR `title` LIKE '%Rotkäppchen%'
     OR `title` LIKE '%Rotkaeppchen%'
     OR `title` LIKE '%Secret Sounds%'
     OR `title` LIKE '%Facetas Flamencas%'
-);
+)
+OR (`title` LIKE '%Hamlet%' AND (`ticket_url` IS NULL OR TRIM(`ticket_url`) = ''));
 
 DELETE FROM `programs`
 WHERE `id` IN ('romeo', 'rotkapp', 'extras');
