@@ -30,12 +30,15 @@
                 return;
             }
             if (document.querySelector('.terminslider') && Array.isArray(data.termine)) {
-                const has2027Data = data.termine.some(t =>
-                    (t.title && /hamlet/i.test(t.title)) ||
-                    (t.id && /^h27-/i.test(t.id))
-                );
-                if (has2027Data) {
-                    renderTermine(data.termine);
+                const isLegacy2026 = t =>
+                    (t.id && /^(t00|t\d+)$/i.test(t.id)) ||
+                    (t.title && /romeo|rotkäppchen|rotkaeppchen|secret sounds|facetas flamencas/i.test(t.title));
+
+                const hasLegacy2026 = data.termine.some(isLegacy2026);
+                const currentTermine = data.termine.filter(t => !isLegacy2026(t));
+
+                if (currentTermine.length > 0 || !hasLegacy2026) {
+                    renderTermine(currentTermine);
                 }
             }
             if (document.querySelector('.video-hero') || document.querySelector('.video-grid')) {
@@ -100,10 +103,10 @@
     }
 
     function generateGoogleEventsSchema(termine) {
-        if (!termine || termine.length === 0) return;
-
         const existingScript = document.getElementById('google-events-schema');
         if (existingScript) existingScript.remove();
+
+        if (!termine || termine.length === 0) return;
 
         const imageMap = {
             'Hamlet – Prinzessin von Dänemark': 'https://www.sommertheaterlinz.at/img/programm/hamlet/hamlet-marie-2027.png',
