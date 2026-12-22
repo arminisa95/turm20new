@@ -1,13 +1,21 @@
 -- Migration auf Saison 2027 (Hamlet – Prinzessin von Dänemark)
 -- In World4You phpMyAdmin ausführen, um die MySQL-Datenbank (Admin-Panel) auf 2027 umzustellen.
+-- Entfernt ausschließlich die bekannten 2026-Einträge und bewahrt bereits gespeicherte 2027-Änderungen.
 
-DELETE FROM `termine`;
-DELETE FROM `programs`;
+DELETE FROM `termine`
+WHERE `id` IN (
+    't0', 't00',
+    't1', 't2', 't3', 't4', 't5', 't6', 't7', 't8', 't9', 't10', 't11',
+    't12', 't13', 't14', 't15', 't16', 't17', 't18', 't19'
+);
 
-INSERT INTO `programs` (`id`, `title`, `subtitle`, `url`) VALUES
+DELETE FROM `programs`
+WHERE `id` IN ('romeo', 'rotkapp', 'extras');
+
+INSERT IGNORE INTO `programs` (`id`, `title`, `subtitle`, `url`) VALUES
 ('hamlet-2027', 'Hamlet – Prinzessin von Dänemark', 'Frei nach W. Shakespeare · Bearbeitung: David Jentgens (2027)', 'hamlet.html');
 
-INSERT INTO `termine` (`id`, `day_name`, `date_str`, `time_str`, `title`, `ticket_url`, `sold_out`) VALUES
+INSERT IGNORE INTO `termine` (`id`, `day_name`, `date_str`, `time_str`, `title`, `ticket_url`, `sold_out`) VALUES
 ('h27-1',  'Samstag',    '10.07.', '19:30 Uhr', 'Hamlet – Prinzessin von Dänemark', 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-c9bf8c69e2', 0),
 ('h27-2',  'Sonntag',    '11.07.', '19:30 Uhr', 'Hamlet – Prinzessin von Dänemark', 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-fd68758619', 0),
 ('h27-3',  'Mittwoch',   '14.07.', '19:30 Uhr', 'Hamlet – Prinzessin von Dänemark', 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-caf28d397e', 0),
