@@ -123,8 +123,8 @@
         if (!termine || termine.length === 0) return;
 
         const imageMap = {
-            'Hamlet – Prinzessin von Dänemark': 'https://www.sommertheaterlinz.at/img/programm/hamlet/hamlet-marie-2027.png',
-            'Hamlet - Prinzessin von Dänemark': 'https://www.sommertheaterlinz.at/img/programm/hamlet/hamlet-marie-2027.png'
+            'Hamlet – Prinzessin von Dänemark': 'https://www.sommertheaterlinz.at/img/programm/hamlet/hamlet-auge-2027.jpeg',
+            'Hamlet - Prinzessin von Dänemark': 'https://www.sommertheaterlinz.at/img/programm/hamlet/hamlet-auge-2027.jpeg'
         };
 
         const schemas = termine.map(t => {
@@ -158,7 +158,7 @@
                         "addressCountry": "AT"
                     }
                 },
-                "image": imageMap[cleanTitle] || 'https://www.sommertheaterlinz.at/img/programm/hamlet/hamlet-marie-2027.png',
+                "image": imageMap[cleanTitle] || 'https://www.sommertheaterlinz.at/img/programm/hamlet/hamlet-auge-2027.jpeg',
                 "description": `Aufführung von "${cleanTitle}" im malerischen Sommertheater am Turm 20 in Linz.`,
                 "offers": {
                     "@type": "Offer",
