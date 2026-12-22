@@ -76,7 +76,7 @@ try {
  */
 function handleCheckAuth($config) {
     $auth = getBearerToken();
-    if ($auth !== $config['upload_secret']) {
+    if (!isAuthorized($config)) {
         http_response_code(401);
         jsonResponse(['success' => false, 'error' => 'Unauthorized']);
     }
@@ -88,7 +88,7 @@ function handleCheckAuth($config) {
  */
 function handleUploadImage($config) {
     $auth = getBearerToken();
-    if ($auth !== $config['upload_secret']) {
+    if (!isAuthorized($config)) {
         http_response_code(401);
         jsonResponse(['success' => false, 'error' => 'Unauthorized']);
     }
@@ -139,7 +139,7 @@ function handleUploadImage($config) {
 function handleUpload($config) {
     // Check auth
     $auth = getBearerToken();
-    if ($auth !== $config['upload_secret']) {
+    if (!isAuthorized($config)) {
         http_response_code(401);
         jsonResponse(['success' => false, 'error' => 'Unauthorized']);
     }
@@ -259,7 +259,7 @@ function handleGetContent($config) {
 function handleSaveContent($config) {
     // Check auth
     $auth = getBearerToken();
-    if ($auth !== $config['upload_secret']) {
+    if (!isAuthorized($config)) {
         http_response_code(401);
         jsonResponse([
             'success' => false,
@@ -335,7 +335,7 @@ function handleSaveContent($config) {
  */
 function handleDeleteVideo($config) {
     $auth = getBearerToken();
-    if ($auth !== $config['upload_secret']) {
+    if (!isAuthorized($config)) {
         http_response_code(401);
         jsonResponse(['success' => false, 'error' => 'Unauthorized']);
     }
@@ -410,6 +410,18 @@ function getDB($config) {
         }
     }
     return $pdo;
+}
+
+/**
+ * Verify admin token in constant time and refuse empty secrets
+ */
+function isAuthorized($config) {
+    $secret = (string)($config['upload_secret'] ?? '');
+    if ($secret === '') {
+        return false;
+    }
+    $token = (string)getBearerToken();
+    return $token !== '' && hash_equals($secret, $token);
 }
 
 /**
