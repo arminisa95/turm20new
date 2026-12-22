@@ -459,9 +459,9 @@ const PRESET_ARCHIV_2026 = [
         season: '2026',
         sortOrder: 3,
         title: 'Facetas Flamencas',
-        subtitle: 'Leidenschaft, Rhythmus und Tanz',
-        url: 'https://www.flamenco-linz.com/',
-        imageUrl: 'img/programm/flamenco/Screenshot 2026-04-28 at 19-56-36 (2) Instagram.png'
+        subtitle: 'Leidenschaftliche Flamenco-Klänge',
+        url: 'https://www.flamenco-linz.at/auftritte/',
+        imageUrl: 'img/programm/flamenco/image.jpg'
     }
 ];
 
@@ -525,14 +525,14 @@ async function loadFromPHP() {
     if (!data.programs) data.programs = [];
     if (!data.videos)   data.videos   = { hero: null, grid: [] };
 
-    // Ensure every program has season/imageUrl/sortOrder
+    // Ensure every program has season/imageUrl/sortOrder without misclassifying legacy rows as 2027
     data.programs = data.programs.map((p, idx) => ({
         id: p.id || ('p' + idx),
         title: p.title || '',
         subtitle: p.subtitle || '',
         url: p.url || '',
         imageUrl: p.imageUrl || '',
-        season: p.season || (/romeo|rotk|secret|flamenco/i.test(p.title || '') ? '2026' : '2027'),
+        season: p.season || (/hamlet/i.test(p.title || '') ? '2027' : (/romeo|rotk|secret|flamenco|extras/i.test(p.title || '') ? '2026' : '')),
         sortOrder: typeof p.sortOrder === 'number' ? p.sortOrder : idx
     }));
 }
@@ -687,12 +687,14 @@ function seedProgramm2027() {
     data.programs = data.programs.filter(p => p.season !== '2027').concat(PRESET_PROGRAM_2027.map(p => ({ ...p })));
     markDirty();
     renderSeasonPrograms('2027', 'programm2027-container');
+    renderSeasonPrograms('2026', 'archiv2026-container');
     showToast('Standard-Programm 2027 geladen – oben auf Speichern klicken!', 'success');
 }
 
 function seedArchiv2026() {
     data.programs = data.programs.filter(p => p.season !== '2026').concat(PRESET_ARCHIV_2026.map(p => ({ ...p })));
     markDirty();
+    renderSeasonPrograms('2027', 'programm2027-container');
     renderSeasonPrograms('2026', 'archiv2026-container');
     showToast('Standard-Archiv 2026 geladen – oben auf Speichern klicken!', 'success');
 }
