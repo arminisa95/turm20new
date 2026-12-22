@@ -304,6 +304,7 @@
     }
     
     .hero-stage {
+        flex-shrink: 0;
         width: min(82vh, calc(96vw * 1377 / 768));
         transform: rotate(90deg);
         animation: fadeInScaleMobile 1.5s ease;
@@ -723,6 +724,7 @@
     
     /* Hero Section */
     .hero-stage {
+        flex-shrink: 0;
         width: min(84vh, calc(98vw * 1377 / 768));
         transform: rotate(90deg);
         animation: fadeInScaleMobile 1.5s ease;
