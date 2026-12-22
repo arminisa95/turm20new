@@ -2,8 +2,25 @@
 // For World4You hosting with MySQL backend
 
 (function () {
-    // UPDATE THIS to your actual domain
     const API_BASE = 'https://www.sommertheaterlinz.at/api';
+
+    const DEFAULT_TERMINE_2027 = [
+        { id: 'h27-1',  day: 'Samstag',    date: '10.07.', rawDate: '2027-07-10', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-c9bf8c69e2', soldOut: false },
+        { id: 'h27-2',  day: 'Sonntag',    date: '11.07.', rawDate: '2027-07-11', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-fd68758619', soldOut: false },
+        { id: 'h27-3',  day: 'Mittwoch',   date: '14.07.', rawDate: '2027-07-14', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-caf28d397e', soldOut: false },
+        { id: 'h27-4',  day: 'Donnerstag', date: '15.07.', rawDate: '2027-07-15', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-6c9ef547eb', soldOut: false },
+        { id: 'h27-5',  day: 'Freitag',    date: '16.07.', rawDate: '2027-07-16', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-92d9c3335f', soldOut: false },
+        { id: 'h27-6',  day: 'Samstag',    date: '17.07.', rawDate: '2027-07-17', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-6a8b7a0be1', soldOut: false },
+        { id: 'h27-7',  day: 'Sonntag',    date: '18.07.', rawDate: '2027-07-18', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-34d762748e', soldOut: false },
+        { id: 'h27-8',  day: 'Mittwoch',   date: '21.07.', rawDate: '2027-07-21', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-8554e11272', soldOut: false },
+        { id: 'h27-9',  day: 'Donnerstag', date: '22.07.', rawDate: '2027-07-22', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-7f58884c5e', soldOut: false },
+        { id: 'h27-10', day: 'Freitag',    date: '23.07.', rawDate: '2027-07-23', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-2652da699e', soldOut: false },
+        { id: 'h27-11', day: 'Samstag',    date: '24.07.', rawDate: '2027-07-24', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-27d677cd1a', soldOut: false }
+    ];
+
+    if (document.querySelector('.terminslider')) {
+        generateGoogleEventsSchema(DEFAULT_TERMINE_2027);
+    }
 
     fetch(`${API_BASE}/content.php?v=${Date.now()}`, { cache: 'no-cache' })
         .then(r => r.json())
@@ -12,21 +29,93 @@
                 console.warn('Content API error:', data.error);
                 return;
             }
-            if (document.querySelector('.terminslider')) {
-                renderTermine(data.termine);
+            const slider = document.querySelector('.terminslider');
+            if (slider && Array.isArray(data.termine)) {
+                const isLegacy2026 = t =>
+                    Boolean(t.title && /romeo|rotkäppchen|rotkaeppchen|secret sounds|facetas flamencas/i.test(t.title));
+
+                const hasLegacy2026 = data.termine.some(isLegacy2026);
+                if (!hasLegacy2026) {
+                    let currentTermine = data.termine;
+
+                    const showFilter = (slider.dataset.showFilter || '').trim().toLowerCase();
+                    if (showFilter) {
+                        currentTermine = currentTermine.filter(t =>
+                            t.title && t.title.toLowerCase().includes(showFilter)
+                        );
+                    }
+
+                    renderTermine(currentTermine);
+                }
             }
-            // Program cards are now static - do not overwrite with API data
-            // if (document.querySelector('.program-cards')) {
-            //     renderPrograms(data.programs);
-            // }
+            if (Array.isArray(data.programs) && data.programs.some(p => p.season)) {
+                renderPrograms(data.programs);
+            }
             if (document.querySelector('.video-hero') || document.querySelector('.video-grid')) {
                 renderVideos(data.videos);
             }
         })
         .catch(err => {
             console.warn('Could not load dynamic content:', err);
-            // Fallback: keep static content if fetch fails
         });
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function normalizeProgramUrl(url) {
+        const raw = String(url || '').trim();
+        if (!raw) return '#';
+        if (/^(?:javascript|data|vbscript):/i.test(raw)) return '#';
+        if (/^https?:\/\//i.test(raw) || raw.startsWith('#') || raw.startsWith('mailto:')) {
+            return raw;
+        }
+        if (/^[a-z][a-z0-9+.-]*:/i.test(raw)) return '#';
+        return raw.replace(/^index\.html$/i, '/').replace(/\.html$/i, '');
+    }
+
+    function buildProgramCard(p) {
+        const href = normalizeProgramUrl(p.url);
+        const isExternal = /^https?:\/\//i.test(href);
+        const targetAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+        const imgHtml = p.imageUrl
+            ? `<img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.title)}" class="program-card-image" loading="lazy">`
+            : '';
+        return `
+            <a href="${escapeHtml(href || '#')}"${targetAttrs} class="program-card">
+                <h3>${escapeHtml(p.title)}</h3>
+                ${imgHtml}
+                <p>${escapeHtml(p.subtitle)}</p>
+            </a>`;
+    }
+
+    function renderPrograms(programs) {
+        const byOrder = (a, b) => (a.sortOrder || 0) - (b.sortOrder || 0);
+
+        const homeGrid = document.querySelector('#program .program-cards');
+        if (homeGrid) {
+            const items2027 = programs.filter(p => p.season === '2027').sort(byOrder);
+            if (items2027.length > 0) {
+                const cards = items2027.slice(0, 4).map(buildProgramCard);
+                while (cards.length < 4) {
+                    cards.push('<div class="program-card program-card--placeholder" aria-hidden="true"><span class="program-card-dots">...</span></div>');
+                }
+                homeGrid.innerHTML = cards.join('');
+            }
+        }
+
+        const archivGrid = document.querySelector('#archiv-2026 .program-cards');
+        if (archivGrid) {
+            const items2026 = programs.filter(p => p.season === '2026').sort(byOrder);
+            if (items2026.length > 0) {
+                archivGrid.innerHTML = items2026.map(buildProgramCard).join('');
+            }
+        }
+    }
 
     function renderTermine(termine) {
         const slider = document.querySelector('.terminslider');
@@ -52,17 +141,24 @@
                                 ${t.time ? `<p class="event-time">${t.time}</p>` : ''}
                                 <p>Ausverkauft</p>
                            </span>`
-                        : `<a href="${t.ticketUrl}" target="_blank">
-                                <h4>${t.day}</h4>
-                                <h3>${t.date}</h3>
-                                ${t.time ? `<p class="event-time">${t.time}</p>` : ''}
-                                <p>Ticket sichern</p>
-                           </a>`
+                        : (t.ticketUrl
+                            ? `<a href="${t.ticketUrl}" target="_blank" rel="noopener noreferrer">
+                                    <h4>${t.day}</h4>
+                                    <h3>${t.date}</h3>
+                                    ${t.time ? `<p class="event-time">${t.time}</p>` : ''}
+                                    <p>Ticket sichern</p>
+                               </a>`
+                            : `<span class="sold-out-label">
+                                    <h4>${t.day}</h4>
+                                    <h3>${t.date}</h3>
+                                    ${t.time ? `<p class="event-time">${t.time}</p>` : ''}
+                                    <p>In Kürze verfügbar</p>
+                               </span>`)
                     }
                 </div>
             </div>`;
 
-        const sortOrder = ['Romeo & Julia', 'Rotkäppchen am Turm', 'Secret Sounds - Turm 20', 'Facetas Flamencas'];
+        const sortOrder = ['Hamlet – Prinzessin von Dänemark', 'Hamlet - Prinzessin von Dänemark'];
         groupOrder.sort((a, b) => {
             const ia = sortOrder.indexOf(a);
             const ib = sortOrder.indexOf(b);
@@ -78,31 +174,32 @@
             </div>
         `).join('');
 
-        // Generiere Google Event Structured Data
         generateGoogleEventsSchema(termine);
     }
 
     function generateGoogleEventsSchema(termine) {
-        if (!termine || termine.length === 0) return;
-
-        // Alten Schema-Script-Tag entfernen falls vorhanden
         const existingScript = document.getElementById('google-events-schema');
         if (existingScript) existingScript.remove();
 
-        // Mapping fuer Programmbilder auf der Website fuer ein schoenes Vorschaubild bei Google
+        if (!termine || termine.length === 0) return;
+
         const imageMap = {
-            'Romeo & Julia': 'https://www.sommertheaterlinz.at/img/programm/romeo/Screenshot%202026-05-27%20at%2019-21-26%20(9)%20Instagram.png',
-            'Rotkäppchen am Turm': 'https://www.sommertheaterlinz.at/img/programm/rotkaeppchen/image.png',
-            'Secret Sounds': 'https://www.sommertheaterlinz.at/img/programm/secretsounds/2024-06_SofarSounds-Turm20-9065.jpg',
-            'Facetas Flamencas': 'https://www.sommertheaterlinz.at/img/programm/flamenco/image.jpg'
+            'Hamlet – Prinzessin von Dänemark': 'https://www.sommertheaterlinz.at/img/programm/hamlet/hamlet-auge-2027.jpeg',
+            'Hamlet - Prinzessin von Dänemark': 'https://www.sommertheaterlinz.at/img/programm/hamlet/hamlet-auge-2027.jpeg'
         };
 
         const schemas = termine.map(t => {
-            const datePart = t.rawDate || '2026-07-01'; // Fallback falls kein rawDate
-            let timePart = t.time ? t.time.trim() : '19:30';
-            timePart = timePart.replace('.', ':'); // Fallback fuer 19.30 -> 19:30
-            if (!timePart.includes(':')) timePart += ':00'; // Fallback falls nur "19"
-            
+            let datePart = t.rawDate;
+            if (!datePart && t.date) {
+                const match = t.date.match(/^(\d{2})\.(\d{2})\.?$/);
+                datePart = match ? `2027-${match[2]}-${match[1]}` : '2027-07-10';
+            }
+            datePart = datePart || '2027-07-10';
+
+            let timePart = t.time ? t.time.replace(/\s*Uhr/i, '').trim() : '19:30';
+            timePart = timePart.replace('.', ':');
+            if (!timePart.includes(':')) timePart += ':00';
+
             const startISO = `${datePart}T${timePart}:00+02:00`;
             const cleanTitle = t.title.replace(' - Turm 20', '');
 
@@ -122,7 +219,7 @@
                         "addressCountry": "AT"
                     }
                 },
-                "image": imageMap[cleanTitle] || 'https://www.sommertheaterlinz.at/img/logo/Zeichenflaeche-1-300x300.png',
+                "image": imageMap[cleanTitle] || 'https://www.sommertheaterlinz.at/img/programm/hamlet/hamlet-auge-2027.jpeg',
                 "description": `Aufführung von "${cleanTitle}" im malerischen Sommertheater am Turm 20 in Linz.`,
                 "offers": {
                     "@type": "Offer",
@@ -140,22 +237,9 @@
         document.head.appendChild(script);
     }
 
-    function renderPrograms(programs) {
-        const cards = document.querySelector('.program-cards');
-        if (!cards || !programs) return;
-
-        cards.innerHTML = programs.map(p => `
-            <a href="${p.url}" class="program-card">
-                <h3>${p.title}</h3>
-                <p>${p.subtitle}</p>
-            </a>
-        `).join('');
-    }
-
     function renderVideos(videos) {
         if (!videos) return;
 
-        // Render Hero Video
         const heroSection = document.querySelector('.video-hero');
         if (heroSection && videos.hero) {
             const h = videos.hero;
@@ -167,12 +251,10 @@
             if (titleEl) titleEl.textContent = h.title || 'Turm 20';
             if (subtitleEl) subtitleEl.textContent = h.subtitle || 'Theater & Kulturverein · Linz';
 
-            // Reload video with new source
             const video = heroSection.querySelector('.hero-video');
             if (video) video.load();
         }
 
-        // Render Video Grid
         const grid = document.querySelector('.video-grid');
         if (grid && videos.grid) {
             grid.innerHTML = videos.grid.map(v => `

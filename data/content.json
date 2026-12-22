@@ -1,88 +1,122 @@
 {
   "termine": [
     {
-      "id": "t1",
-      "day": "Mittwoch",
-      "date": "01.07.",
-      "title": "Romeo & Julia",
-      "ticketUrl": "https://kupfticket.com/events/romeoundjulia-9365a54ace",
-      "soldOut": false
-    },
-    {
-      "id": "t2",
-      "day": "Donnerstag",
-      "date": "02.07.",
-      "title": "Romeo & Julia",
-      "ticketUrl": "https://kupfticket.com/events/romeoundjulia-111549850d",
-      "soldOut": false
-    },
-    {
-      "id": "t3",
-      "day": "Freitag",
-      "date": "03.07.",
-      "title": "Romeo & Julia",
-      "ticketUrl": "https://kupfticket.com/events/romeoundjulia-cfb9e9b6ca",
-      "soldOut": false
-    },
-    {
-      "id": "t4",
-      "day": "Sonntag",
-      "date": "05.07.",
-      "title": "Romeo & Julia",
-      "ticketUrl": "https://kupfticket.com/events/romeoundjulia-ad3a8f4fb5",
-      "soldOut": false
-    },
-    {
-      "id": "t5",
-      "day": "Mittwoch",
-      "date": "08.07.",
-      "title": "Romeo & Julia",
-      "ticketUrl": "https://kupfticket.com/events/romeoundjulia-31bb0b0ea3",
-      "soldOut": false
-    },
-    {
-      "id": "t6",
-      "day": "Donnerstag",
-      "date": "09.07.",
-      "title": "Romeo & Julia",
-      "ticketUrl": "https://kupfticket.com/events/romeoundjulia-25504065c5",
-      "soldOut": false
-    },
-    {
-      "id": "t7",
-      "day": "Freitag",
-      "date": "10.07.",
-      "title": "Romeo & Julia",
-      "ticketUrl": "https://kupfticket.com/events/romeoundjulia-12ffd7834f",
-      "soldOut": false
-    },
-    {
-      "id": "t8",
+      "id": "h27-1",
       "day": "Samstag",
+      "date": "10.07.",
+      "rawDate": "2027-07-10",
+      "time": "19:30 Uhr",
+      "title": "Hamlet – Prinzessin von Dänemark",
+      "ticketUrl": "https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-c9bf8c69e2",
+      "soldOut": false
+    },
+    {
+      "id": "h27-2",
+      "day": "Sonntag",
       "date": "11.07.",
-      "title": "Romeo & Julia",
-      "ticketUrl": "https://kupfticket.com/events/romeoundjulia-c8ad7199d9",
+      "rawDate": "2027-07-11",
+      "time": "19:30 Uhr",
+      "title": "Hamlet – Prinzessin von Dänemark",
+      "ticketUrl": "https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-fd68758619",
+      "soldOut": false
+    },
+    {
+      "id": "h27-3",
+      "day": "Mittwoch",
+      "date": "14.07.",
+      "rawDate": "2027-07-14",
+      "time": "19:30 Uhr",
+      "title": "Hamlet – Prinzessin von Dänemark",
+      "ticketUrl": "https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-caf28d397e",
+      "soldOut": false
+    },
+    {
+      "id": "h27-4",
+      "day": "Donnerstag",
+      "date": "15.07.",
+      "rawDate": "2027-07-15",
+      "time": "19:30 Uhr",
+      "title": "Hamlet – Prinzessin von Dänemark",
+      "ticketUrl": "https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-6c9ef547eb",
+      "soldOut": false
+    },
+    {
+      "id": "h27-5",
+      "day": "Freitag",
+      "date": "16.07.",
+      "rawDate": "2027-07-16",
+      "time": "19:30 Uhr",
+      "title": "Hamlet – Prinzessin von Dänemark",
+      "ticketUrl": "https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-92d9c3335f",
+      "soldOut": false
+    },
+    {
+      "id": "h27-6",
+      "day": "Samstag",
+      "date": "17.07.",
+      "rawDate": "2027-07-17",
+      "time": "19:30 Uhr",
+      "title": "Hamlet – Prinzessin von Dänemark",
+      "ticketUrl": "https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-6a8b7a0be1",
+      "soldOut": false
+    },
+    {
+      "id": "h27-7",
+      "day": "Sonntag",
+      "date": "18.07.",
+      "rawDate": "2027-07-18",
+      "time": "19:30 Uhr",
+      "title": "Hamlet – Prinzessin von Dänemark",
+      "ticketUrl": "https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-34d762748e",
+      "soldOut": false
+    },
+    {
+      "id": "h27-8",
+      "day": "Mittwoch",
+      "date": "21.07.",
+      "rawDate": "2027-07-21",
+      "time": "19:30 Uhr",
+      "title": "Hamlet – Prinzessin von Dänemark",
+      "ticketUrl": "https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-8554e11272",
+      "soldOut": false
+    },
+    {
+      "id": "h27-9",
+      "day": "Donnerstag",
+      "date": "22.07.",
+      "rawDate": "2027-07-22",
+      "time": "19:30 Uhr",
+      "title": "Hamlet – Prinzessin von Dänemark",
+      "ticketUrl": "https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-7f58884c5e",
+      "soldOut": false
+    },
+    {
+      "id": "h27-10",
+      "day": "Freitag",
+      "date": "23.07.",
+      "rawDate": "2027-07-23",
+      "time": "19:30 Uhr",
+      "title": "Hamlet – Prinzessin von Dänemark",
+      "ticketUrl": "https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-2652da699e",
+      "soldOut": false
+    },
+    {
+      "id": "h27-11",
+      "day": "Samstag",
+      "date": "24.07.",
+      "rawDate": "2027-07-24",
+      "time": "19:30 Uhr",
+      "title": "Hamlet – Prinzessin von Dänemark",
+      "ticketUrl": "https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-27d677cd1a",
       "soldOut": false
     }
   ],
   "programs": [
     {
-      "id": "romeo",
-      "title": "Romeo & Julia",
-      "subtitle": "Shakespeare's zeitlose Liebesgeschichte",
-      "url": "romeo.html"
-    },
-    {
-      "id": "rotkapp",
-      "title": "Rotkäppchen",
-      "subtitle": "Das beliebte Märchen für die ganze Familie",
-      "url": "rotkapp.html"
-    },
-    {
-      "id": "extras",
-      "title": "Extras",
-      "subtitle": "Konzerte, Lesungen & mehr",
-      "url": "extras.html"
+      "id": "hamlet-2027",
+      "title": "Hamlet – Prinzessin von Dänemark",
+      "subtitle": "Frei nach W. Shakespeare · Bearbeitung: David Jentgens (2027)",
+      "url": "hamlet.html"
     }
   ],
   "videos": {

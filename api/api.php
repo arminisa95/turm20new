@@ -7,23 +7,34 @@
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: POST, GET, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization');
+header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Admin-Token');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
     exit;
 }
 
-// Configuration - UPDATE THESE
+// Load credentials from gitignored api/config.php (see api/config.example.php)
+$secretConfigPath = __DIR__ . '/config.php';
+if (!file_exists($secretConfigPath)) {
+    http_response_code(500);
+    echo json_encode(['success' => false, 'error' => 'Server configuration missing (api/config.php)']);
+    exit;
+}
+$secrets = require $secretConfigPath;
+
 $config = [
-    'upload_secret' => 'Limbic3000',  // Admin Panel Login Passwort
+    'upload_secret' => $secrets['upload_secret'] ?? '',
     'upload_dir' => 'uploads/videos/',  // Relative to webroot
+    'image_upload_dir' => 'uploads/images/',  // Relative to webroot
     'max_upload_size' => 500 * 1024 * 1024,  // 500MB
+    'max_image_size' => 15 * 1024 * 1024,  // 15MB
     'allowed_extensions' => ['mp4', 'webm', 'ogg', 'mov'],
-    'db_host' => 'mysqlsvr75.world4you.com',
-    'db_name' => '6923870db5',
-    'db_user' => 'sql4460592',
-    'db_pass' => 'xr+3bg03'
+    'allowed_image_extensions' => ['jpg', 'jpeg', 'png', 'webp', 'gif'],
+    'db_host' => $secrets['db_host'] ?? '',
+    'db_name' => $secrets['db_name'] ?? '',
+    'db_user' => $secrets['db_user'] ?? '',
+    'db_pass' => $secrets['db_pass'] ?? ''
 ];
 
 // Create upload directory if not exists
@@ -35,8 +46,14 @@ $action = $_GET['action'] ?? '';
 
 try {
     switch ($action) {
+        case 'check_auth':
+            handleCheckAuth($config);
+            break;
         case 'upload':
             handleUpload($config);
+            break;
+        case 'upload_image':
+            handleUploadImage($config);
             break;
         case 'get_content':
             handleGetContent($config);
@@ -55,12 +72,74 @@ try {
 }
 
 /**
+ * Verify admin secret without leaking it to frontend
+ */
+function handleCheckAuth($config) {
+    $auth = getBearerToken();
+    if (!isAuthorized($config)) {
+        http_response_code(401);
+        jsonResponse(['success' => false, 'error' => 'Unauthorized']);
+    }
+    jsonResponse(['success' => true]);
+}
+
+/**
+ * Handle image upload to server
+ */
+function handleUploadImage($config) {
+    $auth = getBearerToken();
+    if (!isAuthorized($config)) {
+        http_response_code(401);
+        jsonResponse(['success' => false, 'error' => 'Unauthorized']);
+    }
+
+    if (!isset($_FILES['file'])) {
+        jsonResponse(['success' => false, 'error' => 'No file provided']);
+    }
+
+    $file = $_FILES['file'];
+    if ($file['error'] !== UPLOAD_ERR_OK) {
+        jsonResponse(['success' => false, 'error' => 'Upload error: ' . $file['error']]);
+    }
+    if ($file['size'] > $config['max_image_size']) {
+        jsonResponse(['success' => false, 'error' => 'Bild zu groß (max 15MB)']);
+    }
+
+    $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    if (!in_array($ext, $config['allowed_image_extensions'])) {
+        jsonResponse(['success' => false, 'error' => 'Ungültiges Bildformat. Erlaubt: ' . implode(', ', $config['allowed_image_extensions'])]);
+    }
+
+    if (!file_exists($config['image_upload_dir'])) {
+        mkdir($config['image_upload_dir'], 0755, true);
+    }
+
+    $safeName = time() . '_' . preg_replace('/[^a-zA-Z0-9.-]/', '_', $file['name']);
+    $destPath = $config['image_upload_dir'] . $safeName;
+
+    if (!move_uploaded_file($file['tmp_name'], $destPath)) {
+        jsonResponse(['success' => false, 'error' => 'Failed to save image']);
+    }
+
+    $protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http';
+    $host = $_SERVER['HTTP_HOST'];
+    $url = $protocol . '://' . $host . '/api/' . $destPath;
+
+    jsonResponse([
+        'success' => true,
+        'url' => $url,
+        'filename' => $safeName,
+        'size' => $file['size']
+    ]);
+}
+
+/**
  * Handle file upload to server
  */
 function handleUpload($config) {
     // Check auth
     $auth = getBearerToken();
-    if ($auth !== $config['upload_secret']) {
+    if (!isAuthorized($config)) {
         http_response_code(401);
         jsonResponse(['success' => false, 'error' => 'Unauthorized']);
     }
@@ -137,13 +216,16 @@ function handleGetContent($config) {
     }
 
     // Get programs
-    $stmt = $pdo->query("SELECT * FROM programs ORDER BY id ASC");
+    $stmt = $pdo->query("SELECT * FROM programs ORDER BY sort_order ASC, id ASC");
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $content['programs'][] = [
             'id' => $row['id'],
             'title' => $row['title'],
             'subtitle' => $row['subtitle'],
-            'url' => $row['url']
+            'url' => $row['url'],
+            'imageUrl' => $row['image_url'] ?? '',
+            'season' => $row['season'] ?? '',
+            'sortOrder' => isset($row['sort_order']) ? (int)$row['sort_order'] : 0
         ];
     }
 
@@ -177,11 +259,11 @@ function handleGetContent($config) {
 function handleSaveContent($config) {
     // Check auth
     $auth = getBearerToken();
-    if ($auth !== $config['upload_secret']) {
+    if (!isAuthorized($config)) {
         http_response_code(401);
         jsonResponse([
-            'success' => false, 
-            'error' => 'Unauthorized. Server erwartet: "' . $config['upload_secret'] . '", erhalten: "' . $auth . '". Falls leer, hast du api.php nicht hochgeladen!'
+            'success' => false,
+            'error' => 'Unauthorized'
         ]);
     }
 
@@ -208,9 +290,17 @@ function handleSaveContent($config) {
         // Save programs
         if (isset($input['programs'])) {
             $pdo->exec("DELETE FROM programs");
-            $stmt = $pdo->prepare("INSERT INTO programs (id, title, subtitle, url) VALUES (?, ?, ?, ?)");
-            foreach ($input['programs'] as $p) {
-                $stmt->execute([$p['id'], $p['title'], $p['subtitle'], $p['url']]);
+            $stmt = $pdo->prepare("INSERT INTO programs (id, title, subtitle, url, image_url, season, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?)");
+            foreach ($input['programs'] as $i => $p) {
+                $stmt->execute([
+                    $p['id'],
+                    $p['title'],
+                    $p['subtitle'] ?? '',
+                    $p['url'] ?? '',
+                    $p['imageUrl'] ?? '',
+                    $p['season'] ?? '2027',
+                    isset($p['sortOrder']) ? (int)$p['sortOrder'] : $i
+                ]);
             }
         }
 
@@ -245,7 +335,7 @@ function handleSaveContent($config) {
  */
 function handleDeleteVideo($config) {
     $auth = getBearerToken();
-    if ($auth !== $config['upload_secret']) {
+    if (!isAuthorized($config)) {
         http_response_code(401);
         jsonResponse(['success' => false, 'error' => 'Unauthorized']);
     }
@@ -300,37 +390,73 @@ function getDB($config) {
                 // Ignore failure if already exists or fails
             }
         }
+
+        // Automatisches DB-Upgrade: Spalten image_url, season, sort_order für programs
+        foreach ([
+            "image_url VARCHAR(500) DEFAULT ''",
+            "season VARCHAR(20) DEFAULT ''",
+            "sort_order INT DEFAULT 0"
+        ] as $colDef) {
+            $colName = explode(' ', $colDef)[0];
+            try {
+                $pdo->query("SELECT {$colName} FROM programs LIMIT 1");
+            } catch (PDOException $e) {
+                try {
+                    $pdo->exec("ALTER TABLE programs ADD COLUMN {$colDef}");
+                } catch (PDOException $ex) {
+                    // Ignore failure if already exists or fails
+                }
+            }
+        }
     }
     return $pdo;
 }
 
 /**
- * Get Bearer token from Authorization header
+ * Verify admin token in constant time and refuse empty secrets
+ */
+function isAuthorized($config) {
+    $secret = (string)($config['upload_secret'] ?? '');
+    if ($secret === '') {
+        return false;
+    }
+    $token = (string)getBearerToken();
+    return $token !== '' && hash_equals($secret, $token);
+}
+
+/**
+ * Get admin token from X-Admin-Token header, Authorization Bearer header, or POST body
  */
 function getBearerToken() {
-    // Fallback 1: getallheaders()
-    $headers = getallheaders();
+    $headers = function_exists('getallheaders') ? getallheaders() : [];
+
+    // 1. Dedicated X-Admin-Token header (survives Apache CGI stripping)
+    if (!empty($_SERVER['HTTP_X_ADMIN_TOKEN'])) {
+        return $_SERVER['HTTP_X_ADMIN_TOKEN'];
+    }
+    foreach ($headers as $k => $v) {
+        if (strtolower($k) === 'x-admin-token' && !empty($v)) {
+            return $v;
+        }
+    }
+
+    // 2. Standard Authorization: Bearer header
     $auth = $headers['Authorization'] ?? $headers['authorization'] ?? '';
-    
-    // Fallback 2: $_SERVER HTTP_AUTHORIZATION (oft bei CGI/FastCGI)
     if (empty($auth) && isset($_SERVER['HTTP_AUTHORIZATION'])) {
         $auth = $_SERVER['HTTP_AUTHORIZATION'];
     }
-    
-    // Fallback 3: $_SERVER REDIRECT_HTTP_AUTHORIZATION (oft bei Apache Umleitungen)
     if (empty($auth) && isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])) {
         $auth = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
     }
-
     if (!empty($auth) && preg_match('/Bearer\s+(.*)$/i', $auth, $matches)) {
         return $matches[1];
     }
-    
-    // Fallback 4: Query Parameter (100% sicher gegen Apache Header-Stripping)
-    if (isset($_GET['token']) && !empty($_GET['token'])) {
-        return $_GET['token'];
+
+    // 3. POST form field (for multipart uploads)
+    if (isset($_POST['token']) && !empty($_POST['token'])) {
+        return $_POST['token'];
     }
-    
+
     return '';
 }
 

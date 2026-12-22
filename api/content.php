@@ -9,12 +9,20 @@ header('Cache-Control: no-cache, must-revalidate');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET');
 
-// Database config - UPDATE THESE
+// Load DB credentials from gitignored api/config.php (see api/config.example.php)
+$secretConfigPath = __DIR__ . '/config.php';
+if (!file_exists($secretConfigPath)) {
+    http_response_code(500);
+    echo json_encode(['error' => 'Server configuration missing (api/config.php)']);
+    exit;
+}
+$secrets = require $secretConfigPath;
+
 $dbConfig = [
-    'host' => 'mysqlsvr75.world4you.com',
-    'name' => '6923870db5',
-    'user' => 'sql4460592',
-    'pass' => 'xr+3bg03'
+    'host' => $secrets['db_host'] ?? '',
+    'name' => $secrets['db_name'] ?? '',
+    'user' => $secrets['db_user'] ?? '',
+    'pass' => $secrets['db_pass'] ?? ''
 ];
 
 try {
@@ -42,14 +50,21 @@ try {
         ];
     }
 
-    // Get programs
-    $stmt = $pdo->query("SELECT * FROM programs ORDER BY id ASC");
+    // Get programs (gracefully supports schemas with or without season/image_url/sort_order)
+    try {
+        $stmt = $pdo->query("SELECT * FROM programs ORDER BY sort_order ASC, id ASC");
+    } catch (PDOException $e) {
+        $stmt = $pdo->query("SELECT * FROM programs ORDER BY id ASC");
+    }
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $content['programs'][] = [
             'id' => $row['id'],
             'title' => $row['title'],
             'subtitle' => $row['subtitle'],
-            'url' => $row['url']
+            'url' => $row['url'],
+            'imageUrl' => $row['image_url'] ?? '',
+            'season' => $row['season'] ?? '',
+            'sortOrder' => isset($row['sort_order']) ? (int)$row['sort_order'] : 0
         ];
     }
 

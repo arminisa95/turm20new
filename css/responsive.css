@@ -38,11 +38,8 @@
         left: 80px;
         font-size: 1.5rem;
     }
-    .hero-image {
-        width: 93.1vw;
-        height: 93.1vw;
-        max-width: 93.1vw;
-        max-height: 93.1vw;
+    .hero-stage {
+        width: min(94vw, calc(82vh * 1377 / 768));
     }
     .program-cards {
         grid-template-columns: repeat(2, 1fr);
@@ -121,11 +118,8 @@
     }
     
     /* Hero Section */
-    .hero-image {
-        max-width: 83.8vw;
-        max-height: 83.8vh;
-        width: 83.8vw;
-        height: 83.8vh;
+    .hero-stage {
+        width: min(96vw, calc(80vh * 1377 / 768));
     }
     
     .ticket-button {
@@ -309,11 +303,16 @@
         min-height: 100vh;
     }
     
-    .hero-image {
-        max-width: 74.5vw;
-        max-height: 74.5vh;
-        width: 74.5vw;
-        height: 74.5vh;
+    .hero-stage {
+        flex-shrink: 0;
+        width: min(82vh, calc(96vw * 1377 / 768));
+        transform: rotate(90deg);
+        animation: fadeInScaleMobile 1.5s ease;
+    }
+
+    .hero-eye-overlay video,
+    .hero-eye-overlay .hero-eye-intro {
+        transform: rotate(-90deg);
     }
     
     .hero-content {
@@ -609,6 +608,29 @@
         border-radius: 0;
         margin: auto 0;
     }
+
+    .program-cards.program-cards--single {
+        padding: 0 1rem;
+    }
+
+    .program-card.program-card--featured {
+        max-width: 100%;
+        height: auto;
+        padding: 1.25rem;
+    }
+
+    .program-card.program-card--featured .program-card-image {
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .program-card.program-card--featured p {
+        height: auto;
+    }
+
+    .hamlet-details-box {
+        padding: 1.25rem;
+    }
     
     /* Partner Section - Horizontal Swipe on Mobile */
     .partner-slider {
@@ -701,11 +723,16 @@
 @media screen and (max-width: 480px) {
     
     /* Hero Section */
-    .hero-image {
-        max-width: 65.2vw;
-        max-height: 65.2vh;
-        width: 65.2vw;
-        height: 65.2vh;
+    .hero-stage {
+        flex-shrink: 0;
+        width: min(84vh, calc(98vw * 1377 / 768));
+        transform: rotate(90deg);
+        animation: fadeInScaleMobile 1.5s ease;
+    }
+
+    .hero-eye-overlay video,
+    .hero-eye-overlay .hero-eye-intro {
+        transform: rotate(-90deg);
     }
     
     .ticket-button {
@@ -822,11 +849,15 @@
         padding: 1rem;
     }
     
-    .hero-image {
-        max-width: 55.9vw;
-        max-height: 55.9vh;
-        width: 55.9vw;
-        height: 55.9vh;
+    .hero-stage {
+        width: min(88vw, calc(78vh * 1377 / 768));
+        transform: none;
+        animation: fadeInScale 1.5s ease;
+    }
+
+    .hero-eye-overlay video,
+    .hero-eye-overlay .hero-eye-intro {
+        transform: none;
     }
 }
 

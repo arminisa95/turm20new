@@ -1,0 +1,47 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Force HTTPS
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Keep /admin, /api, and /matomo URLs untouched
+    RewriteRule ^(admin|api|matomo)(/|$) - [L]
+
+    # Redirect legacy/duplicate pages cleanly
+    RewriteRule ^rotkaeppchen(\.html)?/?$ /rotkapp [R=301,L,NC]
+    RewriteRule ^extras(\.html)?/?$ /turm20#archiv-2026 [R=301,L,NC,NE]
+
+    # Redirect /index.html -> /
+    RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+    RewriteRule ^index\.html$ / [R=301,L]
+
+    # Redirect /page.html -> /page (external clean URL)
+    RewriteCond %{THE_REQUEST} \s/+([^.\s/]+)\.html[\s?] [NC]
+    RewriteRule ^([^.\s/]+)\.html$ /$1 [R=301,L]
+
+    # Internally serve /page -> page.html
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.html -f
+    RewriteRule ^([^/]+)/?$ $1.html [L]
+</IfModule>
+
+# Block direct public access to sensitive notes/credentials
+<FilesMatch "^(zugangsdaten_datenbank\.txt|WORLD4YOU-README\.md|config\.php|config\.example\.php|\.env)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

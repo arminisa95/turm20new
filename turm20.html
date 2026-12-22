@@ -7,8 +7,8 @@
     <title>Turm20 - Theater & Kulturverein Linz</title>
     <meta name="description" content="Turm 20 – Theater- und Kulturverein am Fuße des Pöstlingbergs in Linz. Erfahren Sie mehr über uns, unsere Geschichte und unser Team.">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=202605285">
-    <link rel="stylesheet" href="css/responsive.css?v=202605285">
+    <link rel="stylesheet" href="css/style.css?v=20270104">
+    <link rel="stylesheet" href="css/responsive.css?v=20270104">
     
     <!-- Favicon & Touch Icons -->
     <link rel="shortcut icon" href="img/logo/Zeichenflaeche-1-300x300.png" type="image/png">
@@ -37,18 +37,18 @@
     <!-- Navigation -->
     <div class="top-bar" id="top-bar-menu">
         <div class="nav-container">
-            <a href="index.html" class="logo">
+            <a href="/" class="logo" aria-label="Sommertheater Turm 20 Startseite">
                 <img src="img/logo/admin-ajax.png" alt="Turm 20 Logo" class="logo-image">
             </a>
-            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
-            <ul class="menu" id="main-nav">
-                <li><a href="index.html#program">Programm</a></li>
-                <li><a href="index.html#location">Info</a></li>
-                <li><a href="index.html#termine">Tickets & Termine</a></li>
-                <li><a href="index.html#team" class="active">Turm20</a></li>
-                <li><a href="index.html#kontakt">Spenden</a></li>
-                <li><a href="index.html#partner">Partner</a></li>
-                <li><a href="index.html#contact">Kontakt</a></li>
+            <button class="mobile-menu-toggle" onclick="toggleMenu()" aria-label="Menü öffnen oder schließen" aria-expanded="false" aria-controls="main-nav">☰</button>
+            <ul class="menu" id="main-nav" role="navigation">
+                <li><a href="/#program">Programm</a></li>
+                <li><a href="/#termine">Tickets & Termine</a></li>
+                <li><a href="/turm20" class="active">Turm20</a></li>
+                <li><a href="/#location">Anreise</a></li>
+                <li><a href="/#kontakt">Friend werden!</a></li>
+                <li><a href="/#partner">Partner</a></li>
+                <li><a href="/#contact">Kontakt</a></li>
             </ul>
         </div>
     </div>
@@ -84,7 +84,7 @@
                 <div class="fotoshow-slide"><img src="img/team/Bas.jpg" alt="Team"></div>
                 <div class="fotoshow-slide"><img src="img/team/Panorama-VLUN-24-274x300.jpg" alt="Team"></div>
                 <div class="fotoshow-slide"><img src="img/team/viel-laerm-um-nichts-limbic3000_matthias-kreuzer1-scaled-e1713359705701.jpg" alt="Team"></div>
-                <div class="fotoshow-slide"><img src="img/team/turm_vogel.jpeg" alt="Turm"></div>
+                <div class="fotoshow-slide"><img src="img/team/1turm_vogel.jpeg" alt="Turm 20 aus der Vogelperspektive" loading="lazy"></div>
             </div>
             <button class="fotoshow-btn fotoshow-prev" onclick="moveSlide(-1)" aria-label="Vorheriges Bild">
                 <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="display: block; transform: translateX(-1px);"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -128,8 +128,39 @@
             </div>
 
             <div class="team-links mt-3">
-                <a href="index.html" class="team-link">Zurück zur Startseite</a>
+                <a href="/" class="team-link">Zurück zur Startseite</a>
             </div>
+        </div>
+    </section>
+
+    <!-- Archiv: 2026 Section -->
+    <section id="archiv-2026" class="archiv-section">
+        <div class="team-header">
+            <span class="archiv-badge">Rückblick</span>
+            <h2>Archiv: 2026</h2>
+        </div>
+        <p class="archiv-intro">Ein Rückblick auf unsere Produktionen und Gastspiele der Saison 2026 am Turm 20.</p>
+        <div class="program-cards">
+            <a href="/romeo" class="program-card">
+                <h3>Romeo &amp; Julia</h3>
+                <img src="img/programm/romeo/Screenshot 2026-05-27 at 19-21-26 (9) Instagram.png" alt="Romeo &amp; Julia (Archiv 2026)" class="program-card-image" loading="lazy">
+                <p>Shakespeares Meisterwerk</p>
+            </a>
+            <a href="/rotkapp" class="program-card">
+                <h3>Rotkäppchen am Turm</h3>
+                <img src="img/programm/rotkaeppchen/image.png" alt="Rotkäppchen am Turm (Archiv 2026)" class="program-card-image" loading="lazy">
+                <p>Ein Märchen für Groß und Klein</p>
+            </a>
+            <a href="https://secretsounds.at/" target="_blank" rel="noopener noreferrer" class="program-card">
+                <h3>Secret Sounds</h3>
+                <img src="img/programm/secretsounds/2024-06_SofarSounds-Turm20-9065.jpg" alt="Secret Sounds (Archiv 2026)" class="program-card-image" loading="lazy">
+                <p>Musik und Akustik im Turm</p>
+            </a>
+            <a href="https://www.flamenco-linz.at/auftritte/" target="_blank" rel="noopener noreferrer" class="program-card">
+                <h3>Facetas Flamencas</h3>
+                <img src="img/programm/flamenco/image.jpg" alt="Facetas Flamencas (Archiv 2026)" class="program-card-image" loading="lazy">
+                <p>Leidenschaftliche Flamenco-Klänge</p>
+            </a>
         </div>
     </section>
 
@@ -148,15 +179,15 @@
         </div>
         <nav>
             <ul>
-                <li><a href="impressum.html">Impressum</a></li>
-                <li><a href="datenschutz.html">Datenschutz</a></li>
+                <li><a href="/impressum">Impressum</a></li>
+                <li><a href="/datenschutz">Datenschutz</a></li>
             </ul>
         </nav>
-        <p>&copy; 2026 Sommertheater am Turm 20. | Erstellt von <a href="https://arminisa95.github.io/portfolio_armin_imamovic/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color); text-decoration: none; transition: color 0.3s ease; display: inline-flex; align-items: center; gap: 5px; vertical-align: middle;">blaupause<img src="blaupause/blaupause_logo.png" alt="blaupause Logo" style="height: 0.95em; width: auto; display: inline-block;"></a></p>
+        <p>&copy; 2027 Sommertheater am Turm 20. | Erstellt von <a href="https://arminisa95.github.io/portfolio_armin_imamovic/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color); text-decoration: none; transition: color 0.3s ease; display: inline-flex; align-items: center; gap: 5px; vertical-align: middle;">blaupause<img src="blaupause/blaupause_logo.png" alt="blaupause Logo" style="height: 0.95em; width: auto; display: inline-block;"></a></p>
     </footer>
 
     <script src="js/script.js"></script>
-    <script src="js/content-loader.js"></script>
+    <script src="js/content-loader.js?v=20270101"></script>
     <script>
         (function() {
             var current = 0;
@@ -199,7 +230,7 @@
     </script>
 
 <!-- Fixed Bottom Left Ticket Button -->
-<a href="index.html#termine" class="ticket-button">
+<a href="/#termine" class="ticket-button">
     <span>TICKETS</span>
     <strong>TERMINE</strong>
 </a>
