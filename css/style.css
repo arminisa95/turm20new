@@ -197,7 +197,7 @@ section h2,
 }
 
 .hero-content {
-    position: relative;
+    position: absolute;
     z-index: 3;
 }
 
