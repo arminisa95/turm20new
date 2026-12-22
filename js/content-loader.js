@@ -29,13 +29,20 @@
                 console.warn('Content API error:', data.error);
                 return;
             }
-            if (document.querySelector('.terminslider') && Array.isArray(data.termine)) {
+            const slider = document.querySelector('.terminslider');
+            if (slider && Array.isArray(data.termine)) {
                 const isLegacy2026 = t =>
-                    (t.id && /^(t00|t\d+)$/i.test(t.id)) ||
-                    (t.title && /romeo|rotkäppchen|rotkaeppchen|secret sounds|facetas flamencas/i.test(t.title));
+                    Boolean(t.title && /romeo|rotkäppchen|rotkaeppchen|secret sounds|facetas flamencas/i.test(t.title));
 
                 const hasLegacy2026 = data.termine.some(isLegacy2026);
-                const currentTermine = data.termine.filter(t => !isLegacy2026(t));
+                let currentTermine = data.termine.filter(t => !isLegacy2026(t));
+
+                const showFilter = (slider.dataset.showFilter || '').trim().toLowerCase();
+                if (showFilter) {
+                    currentTermine = currentTermine.filter(t =>
+                        t.title && t.title.toLowerCase().includes(showFilter)
+                    );
+                }
 
                 if (currentTermine.length > 0 || !hasLegacy2026) {
                     renderTermine(currentTermine);
