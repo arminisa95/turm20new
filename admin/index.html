@@ -31,6 +31,7 @@
         .login-screen {
             display: flex; align-items: center; justify-content: center;
             min-height: 100vh;
+            padding: 1rem;
         }
         .login-box {
             background: var(--surface);
@@ -77,7 +78,6 @@
             transition: opacity 0.2s;
         }
         .btn-login:hover { opacity: 0.85; }
-        .login-hint { font-size: 0.75rem; color: var(--green); margin-top: 1rem; }
         .error-msg { color: #e74c3c; font-size: 0.85rem; margin-top: 0.75rem; min-height: 1.2rem; }
 
         /* ── LAYOUT ─────────────────────────────── */
@@ -89,14 +89,16 @@
             border-bottom: 1px solid var(--border);
             display: flex; align-items: center; justify-content: space-between;
             padding: 0.85rem 2rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
         }
         .header-left { display: flex; align-items: center; gap: 0.75rem; }
         .admin-logo { font-size: 1.4rem; font-weight: 300; letter-spacing: 3px; }
         .admin-badge { font-size: 0.7rem; background: var(--green); color: var(--bg); padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 600; text-transform: uppercase; }
-        .header-right { display: flex; align-items: center; gap: 0.75rem; }
+        .header-right { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 
-        .btn { border: none; border-radius: var(--radius); padding: 0.6rem 1.2rem; font-family: 'Poppins', sans-serif; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
-        .btn-save { background: var(--green); color: var(--bg); }
+        .btn { border: none; border-radius: var(--radius); padding: 0.6rem 1.1rem; font-family: 'Poppins', sans-serif; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+        .btn-save { background: var(--green); color: var(--bg); font-weight: 600; }
         .btn-save:hover { opacity: 0.85; }
         .btn-save:disabled { opacity: 0.4; cursor: not-allowed; }
         .btn-logout { background: transparent; border: 1px solid var(--border); color: var(--gold); }
@@ -107,6 +109,8 @@
         .btn-danger:hover { background: var(--red); color: #fff; }
         .btn-edit { background: transparent; border: 1px solid var(--border); color: var(--gold); padding: 0.4rem 0.8rem; font-size: 0.8rem; }
         .btn-edit:hover { border-color: var(--green); color: var(--green); }
+        .btn-subtle { background: rgba(212,168,67,0.12); border: 1px solid var(--border); color: var(--gold); font-size: 0.8rem; padding: 0.45rem 0.9rem; }
+        .btn-subtle:hover { border-color: var(--green); color: var(--green); }
 
         .save-status { font-size: 0.8rem; color: var(--green); transition: opacity 0.5s; }
 
@@ -116,25 +120,39 @@
             border-bottom: 1px solid var(--border);
             padding: 0 2rem;
             background: var(--surface);
+            overflow-x: auto;
         }
         .tab-btn {
             background: none; border: none; color: rgba(246,232,185,0.5);
-            padding: 1rem 1.5rem;
+            padding: 1rem 1.35rem;
             font-family: 'Poppins', sans-serif; font-size: 0.9rem; font-weight: 500;
             cursor: pointer; border-bottom: 2px solid transparent;
             transition: all 0.2s;
+            white-space: nowrap;
         }
         .tab-btn:hover { color: var(--gold); }
         .tab-btn.active { color: var(--gold); border-bottom-color: var(--green); }
 
-        .tab-content { display: none; padding: 2rem; max-width: 960px; margin: 0 auto; }
+        .tab-content { display: none; padding: 2rem; max-width: 1020px; margin: 0 auto; }
         .tab-content.active { display: block; }
 
         .tab-header {
             display: flex; align-items: center; justify-content: space-between;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
         }
         .tab-header h2 { font-size: 1.3rem; font-weight: 500; }
+        .tab-header-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .section-note {
+            font-size: 0.82rem;
+            color: rgba(246,232,185,0.7);
+            margin-bottom: 1.25rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(212,168,67,0.18);
+            border-radius: var(--radius);
+            padding: 0.75rem 1rem;
+        }
 
         /* ── TERMINE TABLE ─────────────────────── */
         .termine-table {
@@ -152,38 +170,51 @@
             padding: 0.85rem 1rem; border-top: 1px solid var(--border);
             vertical-align: middle;
         }
-        .termine-table tr:hover td { background: rgba(107,129,109,0.05); }
+        .termine-table tr:hover td { background: rgba(212,168,67,0.05); }
         .sold-out-badge {
             background: rgba(192,57,43,0.15); color: #e74c3c;
             border: 1px solid rgba(192,57,43,0.3); border-radius: 4px;
             font-size: 0.7rem; padding: 0.15rem 0.5rem;
         }
         .available-badge {
-            background: rgba(107,129,109,0.15); color: var(--green);
+            background: rgba(212,168,67,0.15); color: var(--green);
             border: 1px solid var(--border); border-radius: 4px;
             font-size: 0.7rem; padding: 0.15rem 0.5rem;
         }
-        .ticket-url { font-size: 0.75rem; color: var(--green); max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        td.actions { display: flex; gap: 0.5rem; align-items: center; }
+        .ticket-url { display: inline-block; font-size: 0.75rem; color: var(--green); max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        td.actions { display: flex; gap: 0.4rem; align-items: center; }
 
         /* ── PROGRAMME ─────────────────────────── */
         .program-card-admin {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 1.25rem 1.5rem;
-            margin-bottom: 1rem;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.85rem;
             display: flex; align-items: center; justify-content: space-between; gap: 1rem;
         }
-        .program-info h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.2rem; }
+        .program-card-left { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+        .program-thumb {
+            width: 64px; height: 64px; object-fit: cover;
+            border-radius: 6px; border: 1px solid var(--border);
+            background: var(--surface2); flex-shrink: 0;
+        }
+        .program-thumb-empty {
+            width: 64px; height: 64px; border-radius: 6px;
+            border: 1px dashed var(--border); background: var(--surface2);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.7rem; color: rgba(246,232,185,0.4); flex-shrink: 0;
+        }
+        .program-info { min-width: 0; }
+        .program-info h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.15rem; }
         .program-info p { font-size: 0.85rem; color: var(--green); }
-        .program-info .program-url { font-size: 0.75rem; color: rgba(246,232,185,0.4); margin-top: 0.2rem; }
-        .program-actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
+        .program-info .program-url { display: block; font-size: 0.75rem; color: rgba(246,232,185,0.45); margin-top: 0.15rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .program-actions { display: flex; gap: 0.4rem; flex-shrink: 0; flex-wrap: wrap; }
 
         /* ── MODAL ─────────────────────────────── */
         .modal-overlay {
             position: fixed; inset: 0;
-            background: rgba(0,0,0,0.7);
+            background: rgba(0,0,0,0.75);
             display: flex; align-items: center; justify-content: center;
             z-index: 200; padding: 1rem;
         }
@@ -192,12 +223,12 @@
             border: 1px solid var(--border);
             border-radius: 16px;
             padding: 2rem;
-            width: 100%; max-width: 520px;
+            width: 100%; max-width: 540px;
             max-height: 90vh; overflow-y: auto;
         }
-        .modal h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 1.5rem; }
-        .form-group { margin-bottom: 1.25rem; }
-        .form-group label { display: block; font-size: 0.8rem; color: var(--green); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; }
+        .modal h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: 1.25rem; }
+        .form-group { margin-bottom: 1.1rem; }
+        .form-group label { display: block; font-size: 0.78rem; color: var(--green); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.35rem; }
         .form-group input,
         .form-group select,
         .form-group textarea {
@@ -206,7 +237,7 @@
             border: 1px solid var(--border);
             border-radius: var(--radius);
             color: var(--gold);
-            padding: 0.75rem 1rem;
+            padding: 0.7rem 0.9rem;
             font-family: 'Poppins', sans-serif;
             font-size: 0.9rem;
             outline: none;
@@ -215,16 +246,22 @@
         .form-group input:focus,
         .form-group select:focus,
         .form-group textarea:focus { border-color: var(--green); }
-        .form-group textarea { min-height: 100px; resize: vertical; }
         .form-group select option { background: var(--surface2); }
         .form-check { display: flex; align-items: center; gap: 0.75rem; }
         .form-check input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--green); cursor: pointer; }
-        .form-check label { font-size: 0.9rem; text-transform: none; letter-spacing: 0; color: var(--gold); cursor: pointer; }
-        .modal-actions { display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.5rem; }
+        .form-check label { font-size: 0.9rem; text-transform: none; letter-spacing: 0; color: var(--gold); cursor: pointer; margin: 0; }
+        .modal-actions { display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.5rem; flex-wrap: wrap; }
         .btn-cancel { background: transparent; border: 1px solid var(--border); color: var(--gold); }
         .btn-cancel:hover { border-color: var(--gold); }
-        .btn-confirm { background: var(--green); color: var(--bg); }
+        .btn-confirm { background: var(--green); color: var(--bg); font-weight: 600; }
         .btn-confirm:hover { opacity: 0.85; }
+        .upload-box {
+            border: 2px dashed var(--border);
+            padding: 1rem;
+            text-align: center;
+            margin-bottom: 1.1rem;
+            border-radius: var(--radius);
+        }
 
         /* ── TOAST ─────────────────────────────── */
         .toast {
@@ -239,17 +276,15 @@
         .toast.success { background: var(--green); color: var(--bg); }
         .toast.error { background: var(--red); color: #fff; }
 
-        /* ── LOADING ─────────────────────────────── */
-        .loading {
-            text-align: center; padding: 3rem;
-            color: var(--green); font-size: 0.9rem; letter-spacing: 1px;
-        }
+        .loading { text-align: center; padding: 3rem; color: var(--green); font-size: 0.9rem; }
 
-        @media (max-width: 600px) {
+        @media (max-width: 700px) {
             .admin-header { padding: 0.75rem 1rem; }
+            .tab-nav { padding: 0 0.75rem; }
             .tab-content { padding: 1rem; }
-            .termine-table th:nth-child(4),
-            .termine-table td:nth-child(4) { display: none; }
+            .termine-table th:nth-child(5),
+            .termine-table td:nth-child(5) { display: none; }
+            .program-card-admin { flex-direction: column; align-items: flex-start; }
         }
     </style>
 </head>
@@ -260,9 +295,10 @@
     <div class="login-box">
         <div class="login-logo">Turm 20</div>
         <h1>Admin Panel</h1>
-        <input type="password" id="token-input" placeholder="Admin Secret" />
-        <button class="btn btn-login" onclick="login()">Anmelden</button>
-        <p class="login-hint">Login-Passwort: <code>Limbic3000</code>
+        <form onsubmit="event.preventDefault(); login();">
+            <input type="password" id="token-input" placeholder="Admin Passwort" autocomplete="current-password" />
+            <button type="submit" class="btn btn-login" id="login-btn">Anmelden</button>
+        </form>
         <div id="login-error" class="error-msg"></div>
     </div>
 </div>
@@ -277,41 +313,70 @@
         </div>
         <div class="header-right">
             <span id="save-status" class="save-status"></span>
-            <button class="btn btn-save" id="save-btn" onclick="saveAll()">💾 Speichern</button>
+            <a href="/" target="_blank" class="btn btn-logout" style="text-decoration:none">Website ansehen</a>
+            <button class="btn btn-save" id="save-btn" onclick="saveAll()">Speichern &amp; Live schalten</button>
             <button class="btn btn-logout" onclick="logout()">Logout</button>
         </div>
     </header>
 
     <nav class="tab-nav">
-        <button class="tab-btn active" onclick="switchTab('termine', this)">Termine</button>
-        <button class="tab-btn" onclick="switchTab('programme', this)">Programme</button>
+        <button class="tab-btn active" onclick="switchTab('termine', this)">Termine &amp; Tickets</button>
+        <button class="tab-btn" onclick="switchTab('programm2027', this)">Programm 2027</button>
+        <button class="tab-btn" onclick="switchTab('archiv2026', this)">Archiv: 2026</button>
         <button class="tab-btn" onclick="switchTab('videos', this)">Videos</button>
     </nav>
 
     <!-- Termine -->
     <div id="tab-termine" class="tab-content active">
         <div class="tab-header">
-            <h2>Termine & Tickets</h2>
-            <button class="btn btn-add" onclick="openTerminModal()">+ Neuer Termin</button>
+            <h2>Termine &amp; Tickets</h2>
+            <div class="tab-header-actions">
+                <button class="btn btn-subtle" onclick="seedHamlet2027Termine()">2027 Hamlet-Termine laden</button>
+                <button class="btn btn-add" onclick="openTerminModal()">+ Neuer Termin</button>
+            </div>
+        </div>
+        <div class="section-note">
+            Verwalte hier alle Aufführungstermine und KUPFticket-Links. Nach Änderungen oben auf <strong>Speichern &amp; Live schalten</strong> klicken.
         </div>
         <div id="termine-container"><div class="loading">Lade Inhalte…</div></div>
     </div>
 
-    <!-- Programme -->
-    <div id="tab-programme" class="tab-content">
+    <!-- Programm 2027 -->
+    <div id="tab-programm2027" class="tab-content">
         <div class="tab-header">
-            <h2>Programme</h2>
-            <button class="btn btn-add" onclick="openProgramModal()">+ Neues Programm</button>
+            <h2>Programm 2027 (Startseite 2×2 Kästchen)</h2>
+            <div class="tab-header-actions">
+                <button class="btn btn-subtle" onclick="seedProgramm2027()">Standard 2027 laden</button>
+                <button class="btn btn-add" onclick="openProgramModal('2027')">+ Neues Stück (2027)</button>
+            </div>
         </div>
-        <div id="programme-container"><div class="loading">Lade Inhalte…</div></div>
+        <div class="section-note" id="note-2027">
+            Auf der Startseite werden bis zu 4 kleine Kästchen angezeigt. Freie Plätze bis 4 werden automatisch als Blanko-Kästchen mit <code>...</code> dargestellt.
+        </div>
+        <div id="programm2027-container"><div class="loading">Lade Inhalte…</div></div>
+    </div>
+
+    <!-- Archiv 2026 -->
+    <div id="tab-archiv2026" class="tab-content">
+        <div class="tab-header">
+            <h2>Archiv: 2026 (Turm20-Seite)</h2>
+            <div class="tab-header-actions">
+                <button class="btn btn-subtle" onclick="seedArchiv2026()">Standard-Archiv 2026 laden</button>
+                <button class="btn btn-add" onclick="openProgramModal('2026')">+ Neuer Archiv-Eintrag</button>
+            </div>
+        </div>
+        <div class="section-note">
+            Diese Kästchen erscheinen auf der Seite <strong>/turm20#archiv-2026</strong>. Hier kannst du Titel, Untertitel, Bild und Link der Saison 2026 jederzeit anpassen.
+        </div>
+        <div id="archiv2026-container"><div class="loading">Lade Inhalte…</div></div>
     </div>
 
     <!-- Videos -->
     <div id="tab-videos" class="tab-content">
         <div class="tab-header">
             <h2>Videos</h2>
-            <div>
-                <button class="btn btn-edit" onclick="openHeroVideoModal()" style="margin-right:0.5rem">🎬 Hero Video</button>
+            <div class="tab-header-actions">
+                <button class="btn btn-edit" onclick="openHeroVideoModal()">Hero Video (Turm20)</button>
                 <button class="btn btn-add" onclick="openVideoModal()">+ Neues Video</button>
             </div>
         </div>
@@ -329,44 +394,114 @@
 <div id="toast" class="toast"></div>
 
 <script>
-// World4You PHP Backend Configuration - UPDATE THIS URL after deploying to World4You
 const API_BASE = 'https://www.sommertheaterlinz.at/api';
 
-let token   = '';  // Now used as upload secret
-let fileSha = '';  // Not used with PHP backend
-let data    = { termine: [], programs: [], videos: { hero: null, grid: [] } };
-let dirty   = false;
+let token = '';
+let data  = { termine: [], programs: [], videos: { hero: null, grid: [] } };
+let dirty = false;
+
+const PRESET_TERMINE_2027 = [
+    { id: 'h27-1',  day: 'Samstag',    date: '10.07.', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-c9bf8c69e2', soldOut: false },
+    { id: 'h27-2',  day: 'Sonntag',    date: '11.07.', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-fd68758619', soldOut: false },
+    { id: 'h27-3',  day: 'Mittwoch',   date: '14.07.', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-caf28d397e', soldOut: false },
+    { id: 'h27-4',  day: 'Donnerstag', date: '15.07.', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-6c9ef547eb', soldOut: false },
+    { id: 'h27-5',  day: 'Freitag',    date: '16.07.', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-92d9c3335f', soldOut: false },
+    { id: 'h27-6',  day: 'Samstag',    date: '17.07.', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-6a8b7a0be1', soldOut: false },
+    { id: 'h27-7',  day: 'Sonntag',    date: '18.07.', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-34d762748e', soldOut: false },
+    { id: 'h27-8',  day: 'Mittwoch',   date: '21.07.', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-8554e11272', soldOut: false },
+    { id: 'h27-9',  day: 'Donnerstag', date: '22.07.', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-7f58884c5e', soldOut: false },
+    { id: 'h27-10', day: 'Freitag',    date: '23.07.', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-2652da699e', soldOut: false },
+    { id: 'h27-11', day: 'Samstag',    date: '24.07.', time: '19:30 Uhr', title: 'Hamlet – Prinzessin von Dänemark', ticketUrl: 'https://kupfticket.com/events/hamlet-prinzessin-von-daenemark-27d677cd1a', soldOut: false }
+];
+
+const PRESET_PROGRAM_2027 = [
+    {
+        id: 'hamlet-2027',
+        season: '2027',
+        sortOrder: 0,
+        title: 'Hamlet – Prinzessin von Dänemark',
+        subtitle: 'Frei nach W. Shakespeare',
+        url: '/hamlet',
+        imageUrl: 'img/programm/hamlet/hamlet-auge-2027.jpeg'
+    }
+];
+
+const PRESET_ARCHIV_2026 = [
+    {
+        id: 'romeo-2026',
+        season: '2026',
+        sortOrder: 0,
+        title: 'Romeo & Julia',
+        subtitle: 'Shakespeares Meisterwerk',
+        url: '/romeo',
+        imageUrl: 'img/programm/romeo/Screenshot 2026-05-27 at 19-21-26 (9) Instagram.png'
+    },
+    {
+        id: 'rotkapp-2026',
+        season: '2026',
+        sortOrder: 1,
+        title: 'Rotkäppchen am Turm',
+        subtitle: 'Ein Märchen für Groß und Klein',
+        url: '/rotkapp',
+        imageUrl: 'img/programm/rotkaeppchen/image.png'
+    },
+    {
+        id: 'secretsounds-2026',
+        season: '2026',
+        sortOrder: 2,
+        title: 'Secret Sounds',
+        subtitle: 'Musik und Akustik im Turm',
+        url: 'https://secretsounds.at/',
+        imageUrl: 'img/programm/secretsounds/2024-06_SofarSounds-Turm20-9065.jpg'
+    },
+    {
+        id: 'flamenco-2026',
+        season: '2026',
+        sortOrder: 3,
+        title: 'Facetas Flamencas',
+        subtitle: 'Leidenschaft, Rhythmus und Tanz',
+        url: 'https://www.flamenco-linz.com/',
+        imageUrl: 'img/programm/flamenco/Screenshot 2026-04-28 at 19-56-36 (2) Instagram.png'
+    }
+];
+
+function esc(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
 
 // ── AUTH ──────────────────────────────────
 async function login() {
     const inp = document.getElementById('token-input');
     const err = document.getElementById('login-error');
+    const btn = document.getElementById('login-btn');
     token = inp.value.trim();
-    if (!token) { err.textContent = 'Bitte Upload-Secret eingeben.'; return; }
-    
-    const btn = document.querySelector('.btn-login');
-    btn.textContent = 'Prüfe…'; btn.disabled = true;
+    if (!token) { err.textContent = 'Bitte Passwort eingeben.'; return; }
 
-    // Direkt-Validierung gegen das Passwort, da es ohnehin im HTML als Hint steht
-    if (token !== 'Limbic3000') {
-        err.textContent = 'Falsches Passwort! Bitte verwende "Limbic3000".';
-        btn.textContent = 'Anmelden'; btn.disabled = false;
-        return;
-    }
-
+    btn.textContent = 'Prüfe…';
+    btn.disabled = true;
     err.textContent = '';
 
     try {
+        const authRes = await fetch(`${API_BASE}/api.php?action=check_auth&token=${encodeURIComponent(token)}`);
+        if (!authRes.ok) {
+            err.textContent = 'Passwort nicht korrekt.';
+            return;
+        }
         await loadFromPHP();
         sessionStorage.setItem('admin_token', token);
         document.getElementById('login-screen').classList.add('hidden');
         document.getElementById('admin-panel').classList.remove('hidden');
         render();
         showToast('Admin Panel verbunden!', 'success');
-    } catch(e) {
-        err.textContent = 'Verbindung fehlgeschlagen. Secret prüfen.';
+    } catch (e) {
+        err.textContent = 'Verbindung zum Server fehlgeschlagen.';
     } finally {
-        btn.textContent = 'Anmelden'; btn.disabled = false;
+        btn.textContent = 'Anmelden';
+        btn.disabled = false;
     }
 }
 
@@ -380,26 +515,36 @@ function logout() {
 
 // ── PHP BACKEND API ─────────────────────────
 async function loadFromPHP() {
-    const res = await fetch(`${API_BASE}/content.php?v=${Date.now()}`);
+    const res = await fetch(`${API_BASE}/content.php?v=${Date.now()}`, { cache: 'no-cache' });
     if (!res.ok) throw new Error('Load failed');
     const json = await res.json();
     if (json.error) throw new Error(json.error);
-    
+
     data = json;
     if (!data.termine)  data.termine  = [];
     if (!data.programs) data.programs = [];
     if (!data.videos)   data.videos   = { hero: null, grid: [] };
+
+    // Ensure every program has season/imageUrl/sortOrder
+    data.programs = data.programs.map((p, idx) => ({
+        id: p.id || ('p' + idx),
+        title: p.title || '',
+        subtitle: p.subtitle || '',
+        url: p.url || '',
+        imageUrl: p.imageUrl || '',
+        season: p.season || (/romeo|rotk|secret|flamenco/i.test(p.title || '') ? '2026' : '2027'),
+        sortOrder: typeof p.sortOrder === 'number' ? p.sortOrder : idx
+    }));
 }
 
 async function saveAll() {
     const btn = document.getElementById('save-btn');
-    btn.textContent = 'Speichert…'; btn.disabled = true;
+    btn.textContent = 'Speichert…';
+    btn.disabled = true;
     try {
         const res = await fetch(`${API_BASE}/api.php?action=save_content&token=${encodeURIComponent(token)}`, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)
         });
         if (!res.ok) {
@@ -407,15 +552,16 @@ async function saveAll() {
             throw new Error(`HTTP ${res.status} - ${errText || 'Server-Fehler'}`);
         }
         const result = await res.json();
-        if (!result.success) throw new Error(result.error || 'Server meldet Erfolg: false');
-        
+        if (!result.success) throw new Error(result.error || 'Speichern fehlgeschlagen');
+
         dirty = false;
         showToast('Gespeichert! Änderungen sind sofort live.', 'success');
         document.getElementById('save-status').textContent = '';
-    } catch(e) {
+    } catch (e) {
         showToast('Fehler beim Speichern: ' + e.message, 'error');
     } finally {
-        btn.textContent = '💾 Speichern'; btn.disabled = false;
+        btn.textContent = 'Speichern & Live schalten';
+        btn.disabled = false;
     }
 }
 
@@ -427,7 +573,8 @@ function markDirty() {
 // ── RENDER ────────────────────────────────
 function render() {
     renderTermine();
-    renderProgramme();
+    renderSeasonPrograms('2027', 'programm2027-container');
+    renderSeasonPrograms('2026', 'archiv2026-container');
     renderVideos();
 }
 
@@ -453,41 +600,101 @@ function renderTermine() {
             <tbody>
                 ${data.termine.map((t, i) => `
                 <tr>
-                    <td>${t.day}</td>
-                    <td><strong>${t.date}</strong></td>
-                    <td>${t.time || '—'}</td>
-                    <td>${t.title}</td>
-                    <td><span class="ticket-url" title="${t.ticketUrl}">${t.ticketUrl}</span></td>
+                    <td>${esc(t.day)}</td>
+                    <td><strong>${esc(t.date)}</strong></td>
+                    <td>${esc(t.time || '—')}</td>
+                    <td>${esc(t.title)}</td>
+                    <td><span class="ticket-url" title="${esc(t.ticketUrl)}">${esc(t.ticketUrl || '—')}</span></td>
                     <td>${t.soldOut
                         ? '<span class="sold-out-badge">Ausverkauft</span>'
                         : '<span class="available-badge">Verfügbar</span>'}</td>
                     <td class="actions">
-                        <button class="btn btn-edit" onclick="openTerminModal(${i})">✏️</button>
-                        <button class="btn btn-danger" onclick="deleteTermin(${i})">🗑️</button>
+                        <button class="btn btn-edit" onclick="openTerminModal(${i})">Bearbeiten</button>
+                        <button class="btn btn-danger" onclick="deleteTermin(${i})">Löschen</button>
                     </td>
                 </tr>`).join('')}
             </tbody>
         </table>`;
 }
 
-function renderProgramme() {
-    const cont = document.getElementById('programme-container');
-    if (!data.programs.length) {
-        cont.innerHTML = '<p style="color:var(--green);padding:2rem;text-align:center">Keine Programme vorhanden.</p>';
+function renderSeasonPrograms(season, containerId) {
+    const cont = document.getElementById(containerId);
+    const items = data.programs
+        .map((p, globalIdx) => ({ p, globalIdx }))
+        .filter(x => x.p.season === season)
+        .sort((a, b) => (a.p.sortOrder || 0) - (b.p.sortOrder || 0));
+
+    if (season === '2027') {
+        const note = document.getElementById('note-2027');
+        const filled = Math.min(items.length, 4);
+        const blanks = Math.max(0, 4 - filled);
+        note.innerHTML = `Auf der Startseite werden 4 kleine Kästchen angezeigt: aktuell <strong>${filled}/4</strong> belegt, <strong>${blanks}</strong> Blanko-Kästchen mit <code>...</code>.`;
+    }
+
+    if (!items.length) {
+        cont.innerHTML = `<p style="color:var(--green);padding:2rem;text-align:center">Keine Einträge für ${season} in der Datenbank. Klicke oben auf „Standard laden“ oder „+ Neu“.</p>`;
         return;
     }
-    cont.innerHTML = data.programs.map((p, i) => `
+
+    cont.innerHTML = items.map(({ p, globalIdx }, pos) => {
+        const imgSrc = p.imageUrl && !/^https?:\/\//i.test(p.imageUrl) ? '../' + p.imageUrl.replace(/^\/+/, '') : p.imageUrl;
+        const thumb = p.imageUrl
+            ? `<img src="${esc(imgSrc)}" alt="${esc(p.title)}" class="program-thumb" onerror="this.style.display='none'">`
+            : `<div class="program-thumb-empty">Kein Bild</div>`;
+        return `
         <div class="program-card-admin">
-            <div class="program-info">
-                <h3>${p.title}</h3>
-                <p>${p.subtitle}</p>
-                <span class="program-url">${p.url}</span>
+            <div class="program-card-left">
+                ${thumb}
+                <div class="program-info">
+                    <h3>${esc(p.title)}</h3>
+                    <p>${esc(p.subtitle)}</p>
+                    <span class="program-url">${esc(p.url)}</span>
+                </div>
             </div>
             <div class="program-actions">
-                <button class="btn btn-edit" onclick="openProgramModal(${i})">✏️ Bearbeiten</button>
-                <button class="btn btn-danger" onclick="deleteProgram(${i})">🗑️</button>
+                ${pos > 0 ? `<button class="btn btn-edit" onclick="moveProgram('${season}', ${pos}, -1)" title="Nach oben">↑</button>` : ''}
+                ${pos < items.length - 1 ? `<button class="btn btn-edit" onclick="moveProgram('${season}', ${pos}, 1)" title="Nach unten">↓</button>` : ''}
+                <button class="btn btn-edit" onclick="openProgramModal('${season}', ${globalIdx})">Bearbeiten</button>
+                <button class="btn btn-danger" onclick="deleteProgram(${globalIdx})">Löschen</button>
             </div>
-        </div>`).join('');
+        </div>`;
+    }).join('');
+}
+
+function moveProgram(season, pos, delta) {
+    const items = data.programs
+        .filter(p => p.season === season)
+        .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+    const target = pos + delta;
+    if (target < 0 || target >= items.length) return;
+    const tmp = items[pos];
+    items[pos] = items[target];
+    items[target] = tmp;
+    items.forEach((item, idx) => { item.sortOrder = idx; });
+    markDirty();
+    renderSeasonPrograms(season, season === '2027' ? 'programm2027-container' : 'archiv2026-container');
+}
+
+function seedHamlet2027Termine() {
+    if (!confirm('Alle 11 Hamlet-2027-Termine (mit KUPFticket-Links) in die Liste übernehmen? Bestehende Termine werden ersetzt.')) return;
+    data.termine = PRESET_TERMINE_2027.map(t => ({ ...t }));
+    markDirty();
+    renderTermine();
+    showToast('11 Hamlet-2027-Termine geladen – jetzt oben auf Speichern klicken!', 'success');
+}
+
+function seedProgramm2027() {
+    data.programs = data.programs.filter(p => p.season !== '2027').concat(PRESET_PROGRAM_2027.map(p => ({ ...p })));
+    markDirty();
+    renderSeasonPrograms('2027', 'programm2027-container');
+    showToast('Standard-Programm 2027 geladen – oben auf Speichern klicken!', 'success');
+}
+
+function seedArchiv2026() {
+    data.programs = data.programs.filter(p => p.season !== '2026').concat(PRESET_ARCHIV_2026.map(p => ({ ...p })));
+    markDirty();
+    renderSeasonPrograms('2026', 'archiv2026-container');
+    showToast('Standard-Archiv 2026 geladen – oben auf Speichern klicken!', 'success');
 }
 
 // ── TABS ──────────────────────────────────
@@ -515,7 +722,7 @@ const DAYS = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','S
 
 function openTerminModal(idx) {
     const isEdit = idx !== undefined;
-    const t = isEdit ? data.termine[idx] : { day:'Mittwoch', date:'', time:'', title:'', ticketUrl:'', soldOut:false };
+    const t = isEdit ? data.termine[idx] : { day:'Samstag', date:'', time:'19:30 Uhr', title:'Hamlet – Prinzessin von Dänemark', ticketUrl:'', soldOut:false };
     openModal(`
         <h2>${isEdit ? 'Termin bearbeiten' : 'Neuer Termin'}</h2>
         <div class="form-group">
@@ -525,20 +732,20 @@ function openTerminModal(idx) {
             </select>
         </div>
         <div class="form-group">
-            <label>Datum (z.B. 01.07.)</label>
-            <input id="f-date" type="text" value="${t.date}" placeholder="01.07." />
+            <label>Datum (z.B. 10.07.)</label>
+            <input id="f-date" type="text" value="${esc(t.date)}" placeholder="10.07." />
         </div>
         <div class="form-group">
             <label>Uhrzeit (z.B. 19:30 Uhr)</label>
-            <input id="f-time" type="text" value="${t.time || ''}" placeholder="19:30 Uhr" />
+            <input id="f-time" type="text" value="${esc(t.time || '')}" placeholder="19:30 Uhr" />
         </div>
         <div class="form-group">
             <label>Stückname</label>
-            <input id="f-title" type="text" value="${t.title}" placeholder="Romeo & Julia" />
+            <input id="f-title" type="text" value="${esc(t.title)}" placeholder="Hamlet – Prinzessin von Dänemark" />
         </div>
         <div class="form-group">
             <label>Ticket URL</label>
-            <input id="f-url" type="url" value="${t.ticketUrl}" placeholder="https://kupfticket.com/..." />
+            <input id="f-url" type="url" value="${esc(t.ticketUrl)}" placeholder="https://kupfticket.com/events/..." />
         </div>
         <div class="form-group">
             <div class="form-check">
@@ -548,7 +755,7 @@ function openTerminModal(idx) {
         </div>
         <div class="modal-actions">
             <button class="btn btn-cancel" onclick="closeModal()">Abbrechen</button>
-            <button class="btn btn-confirm" onclick="saveTermin(${isEdit ? idx : 'null'})">Speichern</button>
+            <button class="btn btn-confirm" onclick="saveTermin(${isEdit ? idx : 'null'})">Übernehmen</button>
         </div>
     `);
 }
@@ -563,7 +770,7 @@ function saveTermin(idx) {
         ticketUrl: document.getElementById('f-url').value.trim(),
         soldOut:   document.getElementById('f-soldout').checked
     };
-    if (!t.date || !t.title) { showToast('Bitte Datum und Titel ausfüllen.', 'error'); return; }
+    if (!t.date || !t.title) { showToast('Bitte Datum und Stückname ausfüllen.', 'error'); return; }
     if (idx !== null) { data.termine[idx] = t; }
     else { data.termine.push(t); }
     closeModal();
@@ -578,51 +785,100 @@ function deleteTermin(idx) {
     renderTermine();
 }
 
-// ── PROGRAMME CRUD ────────────────────────
-function openProgramModal(idx) {
-    const isEdit = idx !== undefined;
-    const p = isEdit ? data.programs[idx] : { id:'', title:'', subtitle:'', url:'' };
+// ── PROGRAMME & ARCHIV CRUD ───────────────
+function openProgramModal(season, globalIdx) {
+    const isEdit = globalIdx !== undefined;
+    const p = isEdit
+        ? data.programs[globalIdx]
+        : { id: '', season, title: '', subtitle: '', url: '', imageUrl: '', sortOrder: data.programs.filter(x => x.season === season).length };
+
     openModal(`
-        <h2>${isEdit ? 'Programm bearbeiten' : 'Neues Programm'}</h2>
+        <h2>${isEdit ? 'Eintrag bearbeiten' : 'Neuer Eintrag'} (${season === '2026' ? 'Archiv 2026' : 'Programm 2027'})</h2>
+        <div class="form-group">
+            <label>Bereich / Saison</label>
+            <select id="p-season">
+                <option value="2027"${p.season==='2027'?' selected':''}>Programm 2027 (Startseite)</option>
+                <option value="2026"${p.season==='2026'?' selected':''}>Archiv: 2026 (Turm20-Seite)</option>
+            </select>
+        </div>
         <div class="form-group">
             <label>Titel</label>
-            <input id="p-title" type="text" value="${p.title}" placeholder="Romeo & Julia" />
+            <input id="p-title" type="text" value="${esc(p.title)}" placeholder="z.B. Hamlet – Prinzessin von Dänemark" />
         </div>
         <div class="form-group">
             <label>Untertitel</label>
-            <input id="p-subtitle" type="text" value="${p.subtitle}" placeholder="Kurzbeschreibung" />
+            <input id="p-subtitle" type="text" value="${esc(p.subtitle)}" placeholder="z.B. Frei nach W. Shakespeare" />
         </div>
         <div class="form-group">
-            <label>Seite (URL)</label>
-            <input id="p-url" type="text" value="${p.url}" placeholder="romeo.html" />
+            <label>Zielseite / Link</label>
+            <input id="p-url" type="text" value="${esc(p.url)}" placeholder="/hamlet oder https://..." />
+        </div>
+        <div class="upload-box">
+            <p style="margin-bottom:0.6rem;font-size:0.85rem;color:var(--gold)">Bild direkt hochladen (JPG, PNG, WebP – max 15MB)</p>
+            <input type="file" id="program-image-file" accept="image/*" style="display:none" onchange="handleImageUpload(this)">
+            <button type="button" class="btn btn-edit" onclick="document.getElementById('program-image-file').click()">Bild auswählen</button>
+            <div id="image-upload-status" style="margin-top:0.6rem;font-size:0.8rem;color:var(--green)"></div>
+        </div>
+        <div class="form-group">
+            <label>Bild-Pfad oder URL</label>
+            <input id="p-image" type="text" value="${esc(p.imageUrl)}" placeholder="img/programm/hamlet/hamlet-auge-2027.jpeg" />
         </div>
         <div class="modal-actions">
             <button class="btn btn-cancel" onclick="closeModal()">Abbrechen</button>
-            <button class="btn btn-confirm" onclick="saveProgram(${isEdit ? idx : 'null'})">Speichern</button>
+            <button class="btn btn-confirm" onclick="saveProgram(${isEdit ? globalIdx : 'null'})">Übernehmen</button>
         </div>
     `);
 }
 
-function saveProgram(idx) {
+function saveProgram(globalIdx) {
+    const season = document.getElementById('p-season').value;
     const p = {
-        id:       idx !== null ? data.programs[idx].id : 'p' + Date.now(),
-        title:    document.getElementById('p-title').value.trim(),
-        subtitle: document.getElementById('p-subtitle').value.trim(),
-        url:      document.getElementById('p-url').value.trim()
+        id:        globalIdx !== null ? data.programs[globalIdx].id : 'p' + Date.now(),
+        season,
+        sortOrder: globalIdx !== null ? (data.programs[globalIdx].sortOrder || 0) : data.programs.filter(x => x.season === season).length,
+        title:     document.getElementById('p-title').value.trim(),
+        subtitle:  document.getElementById('p-subtitle').value.trim(),
+        url:       document.getElementById('p-url').value.trim(),
+        imageUrl:  document.getElementById('p-image').value.trim()
     };
-    if (!p.title || !p.url) { showToast('Bitte Titel und URL ausfüllen.', 'error'); return; }
-    if (idx !== null) { data.programs[idx] = p; }
+    if (!p.title || !p.url) { showToast('Bitte Titel und Link ausfüllen.', 'error'); return; }
+    if (globalIdx !== null) { data.programs[globalIdx] = p; }
     else { data.programs.push(p); }
     closeModal();
     markDirty();
-    renderProgramme();
+    renderSeasonPrograms('2027', 'programm2027-container');
+    renderSeasonPrograms('2026', 'archiv2026-container');
 }
 
-function deleteProgram(idx) {
-    if (!confirm(`Programm "${data.programs[idx].title}" wirklich löschen?`)) return;
-    data.programs.splice(idx, 1);
+function deleteProgram(globalIdx) {
+    if (!confirm(`Eintrag "${data.programs[globalIdx].title}" wirklich löschen?`)) return;
+    data.programs.splice(globalIdx, 1);
     markDirty();
-    renderProgramme();
+    renderSeasonPrograms('2027', 'programm2027-container');
+    renderSeasonPrograms('2026', 'archiv2026-container');
+}
+
+async function handleImageUpload(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const statusEl = document.getElementById('image-upload-status');
+    statusEl.textContent = 'Lade Bild hoch…';
+    const formData = new FormData();
+    formData.append('file', file);
+    try {
+        const res = await fetch(`${API_BASE}/api.php?action=upload_image&token=${encodeURIComponent(token)}`, {
+            method: 'POST',
+            body: formData
+        });
+        const result = await res.json();
+        if (!res.ok || !result.success) throw new Error(result.error || 'Upload fehlgeschlagen');
+        document.getElementById('p-image').value = result.url;
+        statusEl.textContent = 'Bild hochgeladen!';
+        showToast('Bild hochgeladen und eingetragen.', 'success');
+    } catch (err) {
+        statusEl.textContent = 'Fehler: ' + err.message;
+        showToast('Bild-Upload fehlgeschlagen: ' + err.message, 'error');
+    }
 }
 
 // ── VIDEOS RENDER & CRUD ─────────────────
@@ -631,81 +887,60 @@ function renderVideos() {
     const hero = data.videos?.hero;
     const grid = data.videos?.grid || [];
 
-    let html = '';
-
-    // Hero Video Section
-    html += '<div style="margin-bottom:2rem">';
-    html += '<h3 style="font-size:1rem;font-weight:500;margin-bottom:1rem;color:var(--green);text-transform:uppercase;letter-spacing:1px">🎬 Hero Video (Fullscreen Hintergrund)</h3>';
+    let html = '<div style="margin-bottom:2rem">';
+    html += '<h3 style="font-size:1rem;font-weight:500;margin-bottom:1rem;color:var(--green);text-transform:uppercase;letter-spacing:1px">Hero Video (Turm20-Seite)</h3>';
     if (hero) {
         html += `<div class="program-card-admin" style="border-left:3px solid var(--green)">
             <div class="program-info">
-                <h3>${hero.title}</h3>
-                <p>${hero.subtitle || ''}</p>
-                <span class="program-url">${hero.url}</span>
+                <h3>${esc(hero.title)}</h3>
+                <p>${esc(hero.subtitle || '')}</p>
+                <span class="program-url">${esc(hero.url)}</span>
             </div>
             <div class="program-actions">
-                <button class="btn btn-edit" onclick="openHeroVideoModal()">✏️ Bearbeiten</button>
+                <button class="btn btn-edit" onclick="openHeroVideoModal()">Bearbeiten</button>
             </div>
         </div>`;
     } else {
-        html += '<p style="color:var(--green);padding:1rem">Kein Hero Video gesetzt. Klicke "Hero Video" oben um eines hinzuzufügen.</p>';
+        html += '<p style="color:var(--green);padding:1rem">Kein Hero Video gesetzt.</p>';
     }
-    html += '</div>';
-
-    // Grid Videos Section
-    html += '<div>';
-    html += '<h3 style="font-size:1rem;font-weight:500;margin-bottom:1rem;color:var(--green);text-transform:uppercase;letter-spacing:1px">📹 Video Grid</h3>';
+    html += '</div><div>';
+    html += '<h3 style="font-size:1rem;font-weight:500;margin-bottom:1rem;color:var(--green);text-transform:uppercase;letter-spacing:1px">Video Grid</h3>';
     if (grid.length) {
         html += grid.map((v, i) => `
             <div class="program-card-admin">
                 <div class="program-info">
-                    <h3>${v.title}</h3>
-                    <span class="program-url">${v.url}</span>
+                    <h3>${esc(v.title)}</h3>
+                    <span class="program-url">${esc(v.url)}</span>
                 </div>
                 <div class="program-actions">
-                    <button class="btn btn-edit" onclick="openVideoModal(${i})">✏️</button>
-                    <button class="btn btn-danger" onclick="deleteVideo(${i})">🗑️</button>
+                    <button class="btn btn-edit" onclick="openVideoModal(${i})">Bearbeiten</button>
+                    <button class="btn btn-danger" onclick="deleteVideo(${i})">Löschen</button>
                 </div>
-            </div>
-        `).join('');
+            </div>`).join('');
     } else {
-        html += '<p style="color:var(--green);padding:1rem;text-align:center">Keine Videos im Grid. Klicke "+ Neues Video" um welche hinzuzufügen.</p>';
+        html += '<p style="color:var(--green);padding:1rem;text-align:center">Keine Videos im Grid.</p>';
     }
     html += '</div>';
-
     cont.innerHTML = html;
 }
 
 function openHeroVideoModal() {
     const h = data.videos?.hero || { id: 'hero-' + Date.now(), title: '', subtitle: '', url: '' };
     openModal(`
-        <h2>🎬 Hero Video</h2>
-        <p style="color:var(--green);font-size:0.85rem;margin-bottom:1rem">Das Hero Video läuft als fullscreen Hintergrund auf der turm20.html Seite.</p>
-        
-        <!-- Upload Section -->
-        <div style="border:2px dashed var(--border);padding:1.5rem;text-align:center;margin-bottom:1.5rem;border-radius:var(--radius);">
-            <p style="margin-bottom:1rem;color:var(--gold)">📁 Datei hochladen (max 500MB)</p>
+        <h2>Hero Video (Turm20-Seite)</h2>
+        <div class="upload-box">
+            <p style="margin-bottom:0.6rem;color:var(--gold)">Datei hochladen (max 500MB)</p>
             <input type="file" id="hero-file" accept="video/*" style="display:none" onchange="handleFileUpload(this, 'hero')">
-            <button class="btn btn-edit" onclick="document.getElementById('hero-file').click()">Datei auswählen</button>
-            <div id="hero-upload-status" style="margin-top:1rem;font-size:0.85rem;color:var(--green)"></div>
+            <button type="button" class="btn btn-edit" onclick="document.getElementById('hero-file').click()">Datei auswählen</button>
+            <div id="hero-upload-status" style="margin-top:0.6rem;font-size:0.85rem;color:var(--green)"></div>
         </div>
-        
-        <div class="form-group">
-            <label>Titel (z.B. "Turm 20")</label>
-            <input id="h-title" type="text" value="${h.title}" placeholder="Turm 20" />
-        </div>
-        <div class="form-group">
-            <label>Untertitel (z.B. "Theater & Kulturverein · Linz")</label>
-            <input id="h-subtitle" type="text" value="${h.subtitle}" placeholder="Theater & Kulturverein · Linz" />
-        </div>
-        <div class="form-group">
-            <label>Video URL (R2 oder lokal)</label>
-            <input id="h-url" type="url" value="${h.url}" placeholder="https://pub-xxx.r2.dev/video.mp4 oder videos/video.mp4" />
-        </div>
+        <div class="form-group"><label>Titel</label><input id="h-title" type="text" value="${esc(h.title)}" /></div>
+        <div class="form-group"><label>Untertitel</label><input id="h-subtitle" type="text" value="${esc(h.subtitle)}" /></div>
+        <div class="form-group"><label>Video URL</label><input id="h-url" type="text" value="${esc(h.url)}" /></div>
         <div class="modal-actions">
             <button class="btn btn-cancel" onclick="closeModal()">Abbrechen</button>
             <button class="btn btn-danger" onclick="deleteHeroVideo()">Löschen</button>
-            <button class="btn btn-confirm" onclick="saveHeroVideo()">Speichern</button>
+            <button class="btn btn-confirm" onclick="saveHeroVideo()">Übernehmen</button>
         </div>
     `);
 }
@@ -738,27 +973,18 @@ function openVideoModal(idx) {
     const v = isEdit ? data.videos.grid[idx] : { id: 'v' + Date.now(), title: '', url: '' };
     openModal(`
         <h2>${isEdit ? 'Video bearbeiten' : 'Neues Video'}</h2>
-        
-        <!-- Upload Section -->
-        <div style="border:2px dashed var(--border);padding:1.5rem;text-align:center;margin-bottom:1.5rem;border-radius:var(--radius);">
-            <p style="margin-bottom:1rem;color:var(--gold)">📁 Datei hochladen (max 500MB)</p>
+        <div class="upload-box">
+            <p style="margin-bottom:0.6rem;color:var(--gold)">Datei hochladen (max 500MB)</p>
             <input type="file" id="video-file" accept="video/*" style="display:none" onchange="handleFileUpload(this, 'grid')">
-            <button class="btn btn-edit" onclick="document.getElementById('video-file').click()">Datei auswählen</button>
-            <div id="grid-upload-status" style="margin-top:1rem;font-size:0.85rem;color:var(--green)"></div>
+            <button type="button" class="btn btn-edit" onclick="document.getElementById('video-file').click()">Datei auswählen</button>
+            <div id="grid-upload-status" style="margin-top:0.6rem;font-size:0.85rem;color:var(--green)"></div>
         </div>
-        
-        <div class="form-group">
-            <label>Titel</label>
-            <input id="v-title" type="text" value="${v.title}" placeholder="z.B. Teaser Sommertheater" />
-        </div>
-        <div class="form-group">
-            <label>Video URL (R2 oder lokal)</label>
-            <input id="v-url" type="url" value="${v.url}" placeholder="https://pub-xxx.r2.dev/video.mp4 oder videos/video.mp4" />
-        </div>
+        <div class="form-group"><label>Titel</label><input id="v-title" type="text" value="${esc(v.title)}" /></div>
+        <div class="form-group"><label>Video URL</label><input id="v-url" type="text" value="${esc(v.url)}" /></div>
         <div class="modal-actions">
             <button class="btn btn-cancel" onclick="closeModal()">Abbrechen</button>
             ${isEdit ? `<button class="btn btn-danger" onclick="deleteVideo(${idx})">Löschen</button>` : ''}
-            <button class="btn btn-confirm" onclick="saveVideo(${isEdit ? idx : 'null'})">Speichern</button>
+            <button class="btn btn-confirm" onclick="saveVideo(${isEdit ? idx : 'null'})">Übernehmen</button>
         </div>
     `);
 }
@@ -787,56 +1013,26 @@ function deleteVideo(idx) {
     renderVideos();
 }
 
-// ── FILE UPLOAD TO R2 ─────────────────────
 async function handleFileUpload(input, type) {
     const file = input.files[0];
     if (!file) return;
-
-    // Check file size (500MB limit)
-    if (file.size > 500 * 1024 * 1024) {
-        showToast('Datei zu groß (max 500MB)', 'error');
-        return;
-    }
-
     const statusEl = document.getElementById(type + '-upload-status');
-    statusEl.textContent = '⏳ Lade hoch...';
-
-    // Get upload secret - use the main token
-    if (!token) {
-        statusEl.textContent = '❌ Nicht eingeloggt';
-        showToast('Bitte zuerst einloggen', 'error');
-        return;
-    }
-
+    statusEl.textContent = 'Lade hoch…';
     const formData = new FormData();
     formData.append('file', file);
-
     try {
         const res = await fetch(`${API_BASE}/api.php?action=upload&token=${encodeURIComponent(token)}`, {
             method: 'POST',
             body: formData
         });
-
-        if (!res.ok) throw new Error('Upload failed');
-
         const result = await res.json();
-        if (result.success) {
-            statusEl.textContent = '✅ Hochgeladen!';
-            // Auto-fill the URL field
-            if (type === 'hero') {
-                const urlInput = document.getElementById('h-url');
-                if (urlInput) urlInput.value = result.url;
-            } else {
-                const urlInput = document.getElementById('v-url');
-                if (urlInput) urlInput.value = result.url;
-            }
-            showToast('Upload erfolgreich! URL wurde eingefügt.', 'success');
-        } else {
-            throw new Error(result.error || 'Upload failed');
-        }
+        if (!res.ok || !result.success) throw new Error(result.error || 'Upload fehlgeschlagen');
+        statusEl.textContent = 'Hochgeladen!';
+        const urlInput = document.getElementById(type === 'hero' ? 'h-url' : 'v-url');
+        if (urlInput) urlInput.value = result.url;
+        showToast('Video hochgeladen! URL wurde eingefügt.', 'success');
     } catch (err) {
-        console.error('Upload error:', err);
-        statusEl.textContent = '❌ Fehler: ' + err.message;
+        statusEl.textContent = 'Fehler: ' + err.message;
         showToast('Upload fehlgeschlagen: ' + err.message, 'error');
     }
 }
@@ -855,11 +1051,14 @@ function showToast(msg, type = 'success') {
     if (saved) {
         token = saved;
         document.getElementById('token-input').value = token;
-        loadFromPHP().then(() => {
-            document.getElementById('login-screen').classList.add('hidden');
-            document.getElementById('admin-panel').classList.remove('hidden');
-            render();
-        }).catch(() => sessionStorage.removeItem('admin_token'));
+        fetch(`${API_BASE}/api.php?action=check_auth&token=${encodeURIComponent(token)}`)
+            .then(r => { if (!r.ok) throw new Error('auth'); return loadFromPHP(); })
+            .then(() => {
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('admin-panel').classList.remove('hidden');
+                render();
+            })
+            .catch(() => sessionStorage.removeItem('admin_token'));
     }
 })();
 </script>

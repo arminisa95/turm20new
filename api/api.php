@@ -18,8 +18,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 $config = [
     'upload_secret' => 'Limbic3000',  // Admin Panel Login Passwort
     'upload_dir' => 'uploads/videos/',  // Relative to webroot
+    'image_upload_dir' => 'uploads/images/',  // Relative to webroot
     'max_upload_size' => 500 * 1024 * 1024,  // 500MB
+    'max_image_size' => 15 * 1024 * 1024,  // 15MB
     'allowed_extensions' => ['mp4', 'webm', 'ogg', 'mov'],
+    'allowed_image_extensions' => ['jpg', 'jpeg', 'png', 'webp', 'gif'],
     'db_host' => 'mysqlsvr75.world4you.com',
     'db_name' => '6923870db5',
     'db_user' => 'sql4460592',
@@ -35,8 +38,14 @@ $action = $_GET['action'] ?? '';
 
 try {
     switch ($action) {
+        case 'check_auth':
+            handleCheckAuth($config);
+            break;
         case 'upload':
             handleUpload($config);
+            break;
+        case 'upload_image':
+            handleUploadImage($config);
             break;
         case 'get_content':
             handleGetContent($config);
@@ -52,6 +61,68 @@ try {
     }
 } catch (Exception $e) {
     jsonResponse(['success' => false, 'error' => $e->getMessage()]);
+}
+
+/**
+ * Verify admin secret without leaking it to frontend
+ */
+function handleCheckAuth($config) {
+    $auth = getBearerToken();
+    if ($auth !== $config['upload_secret']) {
+        http_response_code(401);
+        jsonResponse(['success' => false, 'error' => 'Unauthorized']);
+    }
+    jsonResponse(['success' => true]);
+}
+
+/**
+ * Handle image upload to server
+ */
+function handleUploadImage($config) {
+    $auth = getBearerToken();
+    if ($auth !== $config['upload_secret']) {
+        http_response_code(401);
+        jsonResponse(['success' => false, 'error' => 'Unauthorized']);
+    }
+
+    if (!isset($_FILES['file'])) {
+        jsonResponse(['success' => false, 'error' => 'No file provided']);
+    }
+
+    $file = $_FILES['file'];
+    if ($file['error'] !== UPLOAD_ERR_OK) {
+        jsonResponse(['success' => false, 'error' => 'Upload error: ' . $file['error']]);
+    }
+    if ($file['size'] > $config['max_image_size']) {
+        jsonResponse(['success' => false, 'error' => 'Bild zu groß (max 15MB)']);
+    }
+
+    $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    if (!in_array($ext, $config['allowed_image_extensions'])) {
+        jsonResponse(['success' => false, 'error' => 'Ungültiges Bildformat. Erlaubt: ' . implode(', ', $config['allowed_image_extensions'])]);
+    }
+
+    if (!file_exists($config['image_upload_dir'])) {
+        mkdir($config['image_upload_dir'], 0755, true);
+    }
+
+    $safeName = time() . '_' . preg_replace('/[^a-zA-Z0-9.-]/', '_', $file['name']);
+    $destPath = $config['image_upload_dir'] . $safeName;
+
+    if (!move_uploaded_file($file['tmp_name'], $destPath)) {
+        jsonResponse(['success' => false, 'error' => 'Failed to save image']);
+    }
+
+    $protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http';
+    $host = $_SERVER['HTTP_HOST'];
+    $url = $protocol . '://' . $host . '/api/' . $destPath;
+
+    jsonResponse([
+        'success' => true,
+        'url' => $url,
+        'filename' => $safeName,
+        'size' => $file['size']
+    ]);
 }
 
 /**
@@ -137,13 +208,16 @@ function handleGetContent($config) {
     }
 
     // Get programs
-    $stmt = $pdo->query("SELECT * FROM programs ORDER BY id ASC");
+    $stmt = $pdo->query("SELECT * FROM programs ORDER BY sort_order ASC, id ASC");
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $content['programs'][] = [
             'id' => $row['id'],
             'title' => $row['title'],
             'subtitle' => $row['subtitle'],
-            'url' => $row['url']
+            'url' => $row['url'],
+            'imageUrl' => $row['image_url'] ?? '',
+            'season' => $row['season'] ?? '',
+            'sortOrder' => isset($row['sort_order']) ? (int)$row['sort_order'] : 0
         ];
     }
 
@@ -180,8 +254,8 @@ function handleSaveContent($config) {
     if ($auth !== $config['upload_secret']) {
         http_response_code(401);
         jsonResponse([
-            'success' => false, 
-            'error' => 'Unauthorized. Server erwartet: "' . $config['upload_secret'] . '", erhalten: "' . $auth . '". Falls leer, hast du api.php nicht hochgeladen!'
+            'success' => false,
+            'error' => 'Unauthorized'
         ]);
     }
 
@@ -208,9 +282,17 @@ function handleSaveContent($config) {
         // Save programs
         if (isset($input['programs'])) {
             $pdo->exec("DELETE FROM programs");
-            $stmt = $pdo->prepare("INSERT INTO programs (id, title, subtitle, url) VALUES (?, ?, ?, ?)");
-            foreach ($input['programs'] as $p) {
-                $stmt->execute([$p['id'], $p['title'], $p['subtitle'], $p['url']]);
+            $stmt = $pdo->prepare("INSERT INTO programs (id, title, subtitle, url, image_url, season, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?)");
+            foreach ($input['programs'] as $i => $p) {
+                $stmt->execute([
+                    $p['id'],
+                    $p['title'],
+                    $p['subtitle'] ?? '',
+                    $p['url'] ?? '',
+                    $p['imageUrl'] ?? '',
+                    $p['season'] ?? '2027',
+                    isset($p['sortOrder']) ? (int)$p['sortOrder'] : $i
+                ]);
             }
         }
 
@@ -298,6 +380,24 @@ function getDB($config) {
                 $pdo->exec("ALTER TABLE termine ADD COLUMN time_str VARCHAR(50) DEFAULT '' AFTER date_str");
             } catch (PDOException $ex) {
                 // Ignore failure if already exists or fails
+            }
+        }
+
+        // Automatisches DB-Upgrade: Spalten image_url, season, sort_order für programs
+        foreach ([
+            "image_url VARCHAR(500) DEFAULT ''",
+            "season VARCHAR(20) DEFAULT ''",
+            "sort_order INT DEFAULT 0"
+        ] as $colDef) {
+            $colName = explode(' ', $colDef)[0];
+            try {
+                $pdo->query("SELECT {$colName} FROM programs LIMIT 1");
+            } catch (PDOException $e) {
+                try {
+                    $pdo->exec("ALTER TABLE programs ADD COLUMN {$colDef}");
+                } catch (PDOException $ex) {
+                    // Ignore failure if already exists or fails
+                }
             }
         }
     }

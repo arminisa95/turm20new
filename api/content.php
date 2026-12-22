@@ -42,14 +42,21 @@ try {
         ];
     }
 
-    // Get programs
-    $stmt = $pdo->query("SELECT * FROM programs ORDER BY id ASC");
+    // Get programs (gracefully supports schemas with or without season/image_url/sort_order)
+    try {
+        $stmt = $pdo->query("SELECT * FROM programs ORDER BY sort_order ASC, id ASC");
+    } catch (PDOException $e) {
+        $stmt = $pdo->query("SELECT * FROM programs ORDER BY id ASC");
+    }
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $content['programs'][] = [
             'id' => $row['id'],
             'title' => $row['title'],
             'subtitle' => $row['subtitle'],
-            'url' => $row['url']
+            'url' => $row['url'],
+            'imageUrl' => $row['image_url'] ?? '',
+            'season' => $row['season'] ?? '',
+            'sortOrder' => isset($row['sort_order']) ? (int)$row['sort_order'] : 0
         ];
     }
 

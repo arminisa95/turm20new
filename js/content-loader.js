@@ -48,6 +48,9 @@
                     renderTermine(currentTermine);
                 }
             }
+            if (Array.isArray(data.programs) && data.programs.some(p => p.season)) {
+                renderPrograms(data.programs);
+            }
             if (document.querySelector('.video-hero') || document.querySelector('.video-grid')) {
                 renderVideos(data.videos);
             }
@@ -55,6 +58,61 @@
         .catch(err => {
             console.warn('Could not load dynamic content:', err);
         });
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function normalizeProgramUrl(url) {
+        const raw = String(url || '').trim();
+        if (!raw || /^https?:\/\//i.test(raw) || raw.startsWith('#') || raw.startsWith('mailto:')) {
+            return raw;
+        }
+        return raw.replace(/^index\.html$/i, '/').replace(/\.html$/i, '');
+    }
+
+    function buildProgramCard(p) {
+        const href = normalizeProgramUrl(p.url);
+        const isExternal = /^https?:\/\//i.test(href);
+        const targetAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+        const imgHtml = p.imageUrl
+            ? `<img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.title)}" class="program-card-image" loading="lazy">`
+            : '';
+        return `
+            <a href="${escapeHtml(href || '#')}"${targetAttrs} class="program-card">
+                <h3>${escapeHtml(p.title)}</h3>
+                ${imgHtml}
+                <p>${escapeHtml(p.subtitle)}</p>
+            </a>`;
+    }
+
+    function renderPrograms(programs) {
+        const byOrder = (a, b) => (a.sortOrder || 0) - (b.sortOrder || 0);
+
+        const homeGrid = document.querySelector('#program .program-cards');
+        if (homeGrid) {
+            const items2027 = programs.filter(p => p.season === '2027').sort(byOrder);
+            if (items2027.length > 0) {
+                const cards = items2027.slice(0, 4).map(buildProgramCard);
+                while (cards.length < 4) {
+                    cards.push('<div class="program-card program-card--placeholder" aria-hidden="true"><span class="program-card-dots">...</span></div>');
+                }
+                homeGrid.innerHTML = cards.join('');
+            }
+        }
+
+        const archivGrid = document.querySelector('#archiv-2026 .program-cards');
+        if (archivGrid) {
+            const items2026 = programs.filter(p => p.season === '2026').sort(byOrder);
+            if (items2026.length > 0) {
+                archivGrid.innerHTML = items2026.map(buildProgramCard).join('');
+            }
+        }
+    }
 
     function renderTermine(termine) {
         const slider = document.querySelector('.terminslider');

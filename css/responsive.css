@@ -304,7 +304,14 @@
     }
     
     .hero-stage {
-        width: min(98vw, calc(76vh * 1377 / 768));
+        width: min(82vh, calc(96vw * 1377 / 768));
+        transform: rotate(90deg);
+        animation: fadeInScaleMobile 1.5s ease;
+    }
+
+    .hero-eye-overlay video,
+    .hero-eye-overlay .hero-eye-intro {
+        transform: rotate(-90deg);
     }
     
     .hero-content {
@@ -716,7 +723,14 @@
     
     /* Hero Section */
     .hero-stage {
-        width: min(98vw, calc(72vh * 1377 / 768));
+        width: min(84vh, calc(98vw * 1377 / 768));
+        transform: rotate(90deg);
+        animation: fadeInScaleMobile 1.5s ease;
+    }
+
+    .hero-eye-overlay video,
+    .hero-eye-overlay .hero-eye-intro {
+        transform: rotate(-90deg);
     }
     
     .ticket-button {
@@ -835,6 +849,13 @@
     
     .hero-stage {
         width: min(88vw, calc(78vh * 1377 / 768));
+        transform: none;
+        animation: fadeInScale 1.5s ease;
+    }
+
+    .hero-eye-overlay video,
+    .hero-eye-overlay .hero-eye-intro {
+        transform: none;
     }
 }
 
