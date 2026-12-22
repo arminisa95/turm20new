@@ -38,11 +38,8 @@
         left: 80px;
         font-size: 1.5rem;
     }
-    .hero-image {
-        width: 93.1vw;
-        height: 93.1vw;
-        max-width: 93.1vw;
-        max-height: 93.1vw;
+    .hero-stage {
+        width: min(94vw, calc(82vh * 1377 / 768));
     }
     .program-cards {
         grid-template-columns: repeat(2, 1fr);
@@ -121,11 +118,8 @@
     }
     
     /* Hero Section */
-    .hero-image {
-        max-width: 83.8vw;
-        max-height: 83.8vh;
-        width: 83.8vw;
-        height: 83.8vh;
+    .hero-stage {
+        width: min(96vw, calc(80vh * 1377 / 768));
     }
     
     .ticket-button {
@@ -309,11 +303,8 @@
         min-height: 100vh;
     }
     
-    .hero-image {
-        max-width: 74.5vw;
-        max-height: 74.5vh;
-        width: 74.5vw;
-        height: 74.5vh;
+    .hero-stage {
+        width: min(98vw, calc(76vh * 1377 / 768));
     }
     
     .hero-content {
@@ -724,11 +715,8 @@
 @media screen and (max-width: 480px) {
     
     /* Hero Section */
-    .hero-image {
-        max-width: 65.2vw;
-        max-height: 65.2vh;
-        width: 65.2vw;
-        height: 65.2vh;
+    .hero-stage {
+        width: min(98vw, calc(72vh * 1377 / 768));
     }
     
     .ticket-button {
@@ -845,11 +833,8 @@
         padding: 1rem;
     }
     
-    .hero-image {
-        max-width: 55.9vw;
-        max-height: 55.9vh;
-        width: 55.9vw;
-        height: 55.9vh;
+    .hero-stage {
+        width: min(88vw, calc(78vh * 1377 / 768));
     }
 }
 
